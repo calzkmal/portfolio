@@ -29,46 +29,13 @@ export interface Profile {
   skills: { group: string; items: string[] }[];
 }
 
-export interface Education {
-  id: string;
-  institution: string;
-  degree: string;
-  field: string;
-  location: string;
-  period: string;
-  graduationYear: string;
-  grade?: string;
-  summary: string;
-  highlights: string[];
-  coursework?: string[];
-  /** Organization logo shown beside the entry on the home page. */
-  logoSrc?: string;
-}
-
-export interface Experience {
-  id: string;
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  type: string;
-  summary: string;
-  responsibilities: string[];
-  achievements: string[];
-  technologies: string[];
-  /** Organization logo shown beside the entry on the home page. */
-  logoSrc?: string;
-  /** Home page: numbered points (#1, #2…) — a short lead plus one sentence each. */
-  highlights?: { title: string; text: string }[];
-  /** Home page: the "As a result" line. */
-  result?: string;
-}
-
 export type ProjectCategory =
   | "Data Engineering"
   | "Machine Learning"
   | "AI Engineering"
   | "iOS App"
+  | "Game Development"
+  | "Data Analytics"
   | "Automation";
 
 export interface ProjectImage {
@@ -89,7 +56,7 @@ export interface Project {
   /** Longer overview for the detail page. */
   overview: string;
   /** Card thumbnail (path inside /public). */
-  thumbnail: string;
+  thumbnail?: string;
   thumbnailAlt: string;
   gallery: ProjectImage[];
   technologies: string[];

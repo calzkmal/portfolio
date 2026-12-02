@@ -1,0 +1,160 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \input{glyphtounicode}
+  \pdfgentounicode=1 % keeps the PDF text readable by ATS
+\fi
+\usepackage{XCharter} % same font in pdfLaTeX (Overleaf) and XeTeX (Tectonic)
+\usepackage[top=1.0cm,bottom=1.0cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Layout ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{\MakeUppercase}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,parsep=0pt,topsep=1pt}
+
+% ---------- Commands ----------
+% \entry{Organization}{Location}{Role}{Date}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\par
+  \textit{#3}\hfill #4\par
+}
+% \project{Name}{Role}{Date}{Technologies}
+\newcommand{\project}[4]{%
+  \textbf{#1} $\cdot$ \textit{#2}\hfill #3\par
+  \textbf{Technologies:} #4\par
+}
+% \shortentry{Organization}{Role}{Date}  (one line, for activities)
+\newcommand{\shortentry}[3]{%
+  \textbf{#1} $\cdot$ \textit{#2}\hfill #3\par
+}
+\newcommand{\entrygap}{\vspace{3pt}}
+
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\LARGE\bfseries Calzy Akmal Indyramdhani}\\[4pt]
+  \small
+  Bandung, Indonesia \ \textbar\ 
+  \href{mailto:calzkmal@gmail.com}{calzkmal@gmail.com} \ \textbar\ 
+  \href{https://linkedin.com/in/calzkmal}{linkedin.com/in/calzkmal} \ \textbar\ 
+  \href{https://github.com/calzkmal}{github.com/calzkmal} \ \textbar\ 
+  \href{https://caindyramdhani.vercel.app/}{caindyramdhani.vercel.app}
+\end{center}
+
+% ---------- Summary ----------
+\section{Professional Summary}
+Software engineering graduate who enjoys exploring how ideas can become useful things. I’ve worked across AI, automation, data, and mobile apps, and I like learning by building, trying different approaches, and making technology work for people.
+
+% ---------- Experience ----------
+\section{Work Experience}
+
+\entry{Apple Developer Academy @ UC Jakarta}{Jakarta, Indonesia}
+      {iOS Developer Learner $\cdot$ Contract}{Mar 2026 -- Present}
+\textbf{Technologies:} Swift, SwiftUI, SpriteKit, RealityKit, Core Motion, Core Bluetooth, Core Haptics, Vision, Supabase, Unity\par
+\begin{itemize}
+  \item Led development in 4 team challenges from idea to TestFlight build, reaching 100+ testers.
+  \item Built a fishing game where an iPhone rod streams motion over Bluetooth to a RealityKit scene on Mac, with haptics.
+  \item Built the backend and data pipeline for Seagis, an early-warning iOS app for seaweed farmers using IoT sensors.
+\end{itemize}
+\entrygap
+
+\entry{PT Senja Solusi}{Bandung, Indonesia}
+      {AI Automation $\cdot$ Contract}{Nov 2025 -- Aug 2026}
+\textbf{Technologies:} JavaScript, n8n, LangChain agents (OpenRouter), Firecrawl, Supabase, Google APIs, Claude Code\par
+\begin{itemize}
+  \item Architected an AI-powered financial content platform with 4 production workflows and 20+ AI agents, including a two-stage pipeline that turns market APIs and scraped news into forecast articles via 9 section agents.
+  \item Reduced web scraping costs by $\sim$50\% via relevance filtering and deduplication and trimmed LLM token usage.
+  \item Enforced output quality with typed JSON contracts, 18+ prompt modules, 10+ QA reviewers, and a fail-closed gate.
+  \item Built a Claude Code skill that produced 53 fact-checked technical-analysis guides end to end from a Jira queue.
+\end{itemize}
+\entrygap
+
+\entry{Kalbe Nutritionals (PT Sanghiang Perkasa)}{Jakarta, Indonesia}
+      {Business Insight and Data Scientist Intern $\cdot$ Internship}{Mar 2025 -- Sep 2025}
+\begin{itemize}
+  \item Automated API-based data collection, reducing processing time to under 1 minute.
+  \item Developed 5+ dashboards integrating internal and external data to support business decisions.
+\end{itemize}
+
+% ---------- Projects ----------
+\section{Projects}
+
+\project{Emodu -- LLM Fine-Tuning for Affective Text Generation}{AI Engineer}{Dec 2024 -- Jan 2025}
+        {Python, Llama 3.2 1B, Unsloth, PEFT/LoRA, Ollama, FastAPI, Hugging Face}
+\begin{itemize}
+  \item Fine-tuned Llama 3.2 1B using LoRA to generate emotion-aware motivational text for students.
+  \item Evaluated the model on 112 test examples, improving BERTScore F1 from 0.6878 to 0.7238 against base model.
+\end{itemize}
+\entrygap
+
+\project{Hiroop -- Respiration Audio Classifier (1st Place, TSDN 2024)}{Machine Learning Engineer}{Nov 2024 -- Dec 2024}
+        {Python, TensorFlow, Keras, Librosa, NumPy, Flask}
+% TODO: add model performance (accuracy / macro F1 on the test set)
+\begin{itemize}
+  \item Built a five-class respiratory sound classifier on 162-dim Librosa features (MFCC, Mel, chroma, ZCR, RMS).
+  \item Served the Keras model through a Flask REST endpoint that accepts WAV uploads and returns per-class probabilities.
+\end{itemize}
+\entrygap
+
+\project{Fluxync -- NSFW Image Detection Model}{Machine Learning Engineer}{Jun 2024 -- Jul 2024}
+        {Python, TensorFlow, Keras, MobileNetV2, FastAPI}
+% TODO: add precision / recall / F1 from the notebook if available
+\begin{itemize}
+  \item Trained a MobileNetV2 transfer-learning classifier on 8,320 images after testing NASNetMobile and ResNet50V2.
+  \item Reached 95.3\% test accuracy on 1,280 held-out images, up from 78.2\% for the initial model.
+\end{itemize}
+\entrygap
+
+\project{Personal Portfolio Website}{Frontend Developer}{Nov 2026 -- Present}
+        {Next.js, React, TypeScript, Tailwind CSS, Lenis, Vercel}
+\begin{itemize}
+  \item Redesigned the site into a responsive single-scroll home page with Lenis smooth scrolling and scroll-driven motion.
+\end{itemize}
+
+% ---------- Education ----------
+\section{Education}
+
+\shortentry{Universitas Pendidikan Indonesia}{B.Sc. in Software Engineering, GPA 3.90 / 4.00}{Aug 2021 -- Jan 2025}
+\textbf{Relevant coursework:} Data Structures and Algorithms, Machine Learning, Artificial Intelligence.\par
+\entrygap
+
+\shortentry{University of Western Ontario, Canada}{Student Exchange (IISMA), Social Sciences}{Sep 2023 -- Dec 2023}
+
+% ---------- Leadership ----------
+\section{Leadership \& Activities}
+
+\shortentry{IISMA Alumni Club}{Record Keeper}{Jan 2025 -- Dec 2025}
+\begin{itemize}
+  \item Integrated three platforms to streamline data collection and delivered 3+ monthly reports for stakeholder decisions.
+\end{itemize}
+\entrygap
+
+\shortentry{Himpunan Mahasiswa Rekayasa Perangkat Lunak}{Executive Lead}{Jan 2023 -- Dec 2023}
+\begin{itemize}
+  \item Led eight departments and 50+ members, achieving 90\% stakeholder satisfaction across 20+ work programs.
+\end{itemize}
+
+% ---------- Additional ----------
+\section{Skills \& Awards}
+
+\textbf{AI / ML:} LLM integration, AI agents, LLM fine-tuning (LoRA, PEFT), Hugging Face, TensorFlow, Keras, transfer learning\par
+\textbf{Web \& Backend:} JavaScript, TypeScript, HTML, CSS, React, Next.js, Tailwind CSS, FastAPI, Flask, REST APIs\par
+\textbf{Data \& Tools:} Python, SQL, PostgreSQL, Supabase, Git, n8n, Swift\par
+\textbf{Languages:} Indonesian (native), English (professional proficiency)\par
+\textbf{Awards:} 1st Place, TSDN 2024 (Data Academy); 3rd Place, Very Disco Local Game Jam (Apple Developer Academy)
+
+\end{document}

@@ -9,7 +9,7 @@
   \pdfgentounicode=1 % keeps the PDF text readable by ATS
 \fi
 \usepackage{XCharter} % same font in pdfLaTeX (Overleaf) and XeTeX (Tectonic)
-\usepackage[top=1.3cm,bottom=1.3cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage[top=1.0cm,bottom=1.0cm,left=1.4cm,right=1.4cm]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
@@ -19,10 +19,10 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-\titleformat{\section}{\large\bfseries}{}{0pt}{\MakeUppercase}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{\MakeUppercase}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
 
-\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,parsep=0pt,topsep=2pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,parsep=0pt,topsep=1pt}
 
 % ---------- Commands ----------
 % \entry{Organization}{Location}{Role}{Date}
@@ -32,11 +32,15 @@
 }
 % \project{Name}{Role}{Date}{Technologies}
 \newcommand{\project}[4]{%
-  \textbf{#1}\par
-  \textit{#2}\hfill #3\par
+  \textbf{#1} $\cdot$ \textit{#2}\hfill #3\par
   \textbf{Technologies:} #4\par
 }
-\newcommand{\entrygap}{\vspace{4pt}}
+% \shortentry{Organization}{Role}{Date}  (one line, for activities)
+\newcommand{\shortentry}[3]{%
+  \textbf{#1} $\cdot$ \textit{#2}\hfill #3\par
+}
+\newcommand{\entrygap}{\vspace{3pt}}
+
 
 \begin{document}
 
@@ -44,42 +48,44 @@
 \begin{center}
   {\LARGE\bfseries Calzy Akmal Indyramdhani}\\[4pt]
   \small
-  Bandung, Indonesia \ \textbar\
-  \href{mailto:calzkmal@gmail.com}{\textbf{Email}} \ \textbar\
-  \href{https://linkedin.com/in/calzkmal}{\textbf{LinkedIn}} \ \textbar\
-  \href{https://github.com/calzkmal}{\textbf{GitHub}} \ \textbar\
-  \href{https://caindyramdhani.vercel.app/}{\textbf{Portfolio}}
+  Bandung, Indonesia \ \textbar\ 
+  \href{mailto:calzkmal@gmail.com}{calzkmal@gmail.com} \ \textbar\ 
+  \href{https://linkedin.com/in/calzkmal}{linkedin.com/in/calzkmal} \ \textbar\ 
+  \href{https://github.com/calzkmal}{github.com/calzkmal} \ \textbar\ 
+  \href{https://caindyramdhani.vercel.app/}{caindyramdhani.vercel.app}
 \end{center}
 
 % ---------- Summary ----------
 \section{Professional Summary}
-Software Engineering graduate with experience building AI-powered automation, data pipelines, and LLM applications. Skilled in Python, n8n, and API integration, with a focus on turning complex workflows into practical solutions.
+Software Engineering graduate (GPA 3.90) who likes turning AI ideas into products that actually work. At Senja, I built multi-agent LLM workflows that run in production and cut scraping costs by about half. I have also fine-tuned LLMs with LoRA and trained audio and image classifiers, including the model that won 1st place at TSDN 2024.
 
 % ---------- Experience ----------
 \section{Work Experience}
 
 \entry{Apple Developer Academy @ UC Jakarta}{Jakarta, Indonesia}
       {iOS Developer Learner $\cdot$ Contract}{Mar 2026 -- Present}
+\textbf{Technologies:} Swift, SwiftUI, SpriteKit, RealityKit, Core Motion, Core Bluetooth, Core Haptics, Vision, Supabase, Unity\par
 \begin{itemize}
-  \item Led end-to-end development across 4 challenges, transforming ideas into functional iOS applications.
-  \item Developed interactive applications integrating motion sensing, device connectivity, and haptic feedback, reaching 100+ TestFlight testers.
-  \item Won 3rd place at the Academy-level Very Disco Local Game Jam with StackHouse.
+  \item Led development in 4 team challenges from idea to TestFlight build, reaching 100+ testers.
+  \item Built a fishing game where an iPhone rod streams motion over Bluetooth to a RealityKit scene on Mac, with haptics.
+  \item Built the backend and data pipeline for Seagis, an early-warning iOS app for seaweed farmers using IoT sensors.
 \end{itemize}
 \entrygap
 
 \entry{PT Senja Solusi}{Bandung, Indonesia}
       {AI Automation $\cdot$ Contract}{Nov 2025 -- Aug 2026}
+\textbf{Technologies:} n8n, LangChain agents (OpenRouter), Firecrawl, Supabase, Google APIs, JavaScript, Claude Code\par
 \begin{itemize}
-  \item Architected an AI-powered financial content platform with 4 production workflows and 20+ AI agents.
-  \item Reduced web scraping costs by $\sim$50\% through relevance filtering and deduplication, while optimizing LLM token usage.
-  \item Engineered scalable AI workflows with 18+ reusable prompt modules, 10+ quality assurance reviewers.
+  \item Architected an AI-powered financial content platform with 4 production workflows and 20+ AI agents, including a two-stage pipeline that turns market APIs and scraped news into forecast articles via 9 section agents.
+  \item Reduced web scraping costs by $\sim$50\% via relevance filtering and deduplication and trimmed LLM token usage.
+  \item Enforced output quality with typed JSON data contracts, 18+ reusable prompt modules, 10+ QA reviewers, and a fail-closed verifier gate for compliance, sourcing, and SEO rules.
+  \item Built a Claude Code skill that produced 53 technical-analysis guides end to end from a Jira queue, covering research, fact-checking, a 20+ item compliance checklist, and HTML output.
 \end{itemize}
 \entrygap
 
 \entry{Kalbe Nutritionals (PT Sanghiang Perkasa)}{Jakarta, Indonesia}
       {Business Insight and Data Scientist Intern $\cdot$ Internship}{Mar 2025 -- Sep 2025}
 \begin{itemize}
-  \item Managed 10+ macroeconomic data categories, ensuring consistency, accuracy, and quality.
   \item Automated API-based data collection, reducing processing time to under 1 minute.
   \item Developed 5+ dashboards integrating internal and external data to support business decisions.
 \end{itemize}
@@ -87,74 +93,60 @@ Software Engineering graduate with experience building AI-powered automation, da
 % ---------- Projects ----------
 \section{Projects}
 
-\project{Seagis iOS App}{Data Orchestrator}{Oct 2026 -- Present}
-        {Swift, Python, PostgreSQL, Supabase, GitHub, Spec-Driven Development (SDD)}
-\begin{itemize}
-  \item Built an environmental data pipeline integrating IoT temperature readings and regional data. Designed data contracts and quality checks to support traceable, hourly data alignment.
-  \item Applied SDD to define implementation scope and testable requirements.
-\end{itemize}
-\entrygap
-
-\project{Hiroop -- Respiration Audio Classifier}{Machine Learning Engineer}{Nov 2024 -- Dec 2024}
-        {Python, Flask, TensorFlow, Keras, Librosa, NumPy, REST API}
-\begin{itemize}
-  \item Built a Flask API that processes WAV recordings and returns predictions across five respiratory sound classes. Developed an audio feature extraction pipeline using MFCC, Mel spectrograms, and chroma.
-  \item Won 1st place in Turnamen Sains Data Nasional (TSDN) 2024.
-\end{itemize}
-\entrygap
-
 \project{Emodu -- LLM Fine-Tuning for Affective Text Generation}{AI Engineer}{Dec 2024 -- Jan 2025}
         {Python, Llama 3.2 1B, Unsloth, PEFT/LoRA, Ollama, FastAPI, Hugging Face}
 \begin{itemize}
   \item Fine-tuned Llama 3.2 1B using LoRA to generate emotion-aware motivational text for students.
   \item Evaluated the model on 112 test examples, improving BERTScore F1 from 0.6878 to 0.7238 against base model.
 \end{itemize}
+\entrygap
+
+\project{Hiroop -- Respiration Audio Classifier (1st Place, TSDN 2024)}{Machine Learning Engineer}{Nov 2024 -- Dec 2024}
+        {Python, TensorFlow, Keras, Librosa, NumPy, Flask}
+% TODO: add model performance (accuracy / macro F1 on the test set)
+\begin{itemize}
+  \item Built a five-class respiratory sound classifier on 162-dim Librosa features (MFCC, Mel, chroma, ZCR, RMS).
+  \item Served the Keras model through a Flask REST endpoint that accepts WAV uploads and returns per-class probabilities.
+\end{itemize}
+\entrygap
 
 \project{Fluxync -- NSFW Image Detection Model}{Machine Learning Engineer}{Jun 2024 -- Jul 2024}
-        {Python, CNN, FastAPI, TensorFlow, Keras}
+        {Python, TensorFlow, Keras, MobileNetV2, FastAPI}
+% TODO: add precision / recall / F1 from the notebook if available
 \begin{itemize}
-  \item Designed and implemented a CNN-based model for detecting NSFW images.
-  \item Achieved 95\% accuracy on a test set of 1280 images, outperforming baseline models.
+  \item Trained a MobileNetV2 transfer-learning classifier on 8,320 images after testing NASNetMobile and ResNet50V2.
+  \item Reached 95.3\% test accuracy on 1,280 held-out images, up from 78.2\% for the initial model.
 \end{itemize}
 
 % ---------- Education ----------
 \section{Education}
 
-\entry{Universitas Pendidikan Indonesia}{Bandung, Indonesia}
-      {Bachelor's Degree in Software Engineering}{Aug 2021 -- Jan 2025}
-GPA: 3.90 / 4.00\par
+\shortentry{Universitas Pendidikan Indonesia}{B.Sc. in Software Engineering, GPA 3.90 / 4.00}{Aug 2021 -- Jan 2025}
 \textbf{Relevant coursework:} Data Structures and Algorithms, Machine Learning, Artificial Intelligence.\par
 \entrygap
 
-\entry{University of Western Ontario}{London, Canada}
-      {Student Exchange $\cdot$ Social Sciences}{Sep 2023 -- Dec 2023}
-\textbf{Relevant coursework:} Computer Science, Earth Science, History, Sociology.\par
+\shortentry{University of Western Ontario, Canada}{Student Exchange (IISMA), Social Sciences}{Sep 2023 -- Dec 2023}
 
 % ---------- Leadership ----------
 \section{Leadership \& Activities}
 
-\entry{IISMA Alumni Club}{Jakarta, Indonesia}
-      {Record Keeper}{Jan 2025 -- Dec 2025}
+\shortentry{IISMA Alumni Club}{Record Keeper}{Jan 2025 -- Dec 2025}
 \begin{itemize}
-  \item Integrated three platforms to streamline data collection and maintain reliable, accessible records.
-  \item Delivered 3+ actionable monthly reports to support stakeholder decision-making.
+  \item Integrated three platforms to streamline data collection and delivered 3+ monthly reports for stakeholder decisions.
 \end{itemize}
 \entrygap
 
-\entry{Himpunan Mahasiswa Rekayasa Perangkat Lunak}{Bandung, Indonesia}
-      {Executive Lead}{Jan 2023 -- Dec 2023}
+\shortentry{Himpunan Mahasiswa Rekayasa Perangkat Lunak}{Executive Lead}{Jan 2023 -- Dec 2023}
 \begin{itemize}
-  \item Led eight departments and coordinated development initiatives for 50+ members.
-  \item Achieved 90\% stakeholder satisfaction through 20+ work programs.
+  \item Led eight departments and 50+ members, achieving 90\% stakeholder satisfaction across 20+ work programs.
 \end{itemize}
 
 % ---------- Additional ----------
-\section{Additional Information}
+\section{Skills \& Awards}
 
-\textbf{Technical Skills:} Python, Swift, SQL, LLM fine-tuning, LoRA, TensorFlow, Keras, n8n, FastAPI, Flask, REST APIs, PostgreSQL, Supabase, Git, Spec-Driven Development.\par
-\vspace{2pt}
+\textbf{AI / ML:} LLM fine-tuning (LoRA, PEFT, Unsloth), Hugging Face, TensorFlow, Keras, transfer learning, AI agents\par
+\textbf{Engineering:} Python, SQL, Swift, FastAPI, Flask, REST APIs, PostgreSQL, Supabase, Git, n8n\par
 \textbf{Languages:} Indonesian (native), English (professional proficiency)\par
-\vspace{2pt}
-\textbf{Awards:} 1st place of Turnamen Sains Data Nasional (TSDN) 2024 by Data Academy
+\textbf{Awards:} 1st Place, TSDN 2024 (Data Academy); 3rd Place, Very Disco Local Game Jam (Apple Developer Academy)
 
 \end{document}

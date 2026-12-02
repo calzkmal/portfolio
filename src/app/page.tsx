@@ -4,7 +4,7 @@ import "@/components/home/home.css";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { Rail } from "@/components/home/Rail";
 import { Clock } from "@/components/home/Clock";
-import { Entry, SectionHead } from "@/components/home/Entry";
+import { BriefEntry, Entry, SectionHead } from "@/components/home/Entry";
 import { Parallax } from "@/components/home/Parallax";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { StickyEntries } from "@/components/home/StickyEntries";
@@ -13,11 +13,12 @@ import { SiteFooter } from "@/components/home/SiteFooter";
 import { ReturnPoint } from "@/components/home/ReturnPoint";
 import { bodyFont, displayFont } from "@/components/home/fonts";
 import { profile } from "@/data/profile";
-import { experience } from "@/data/experience";
-import { education } from "@/data/education";
+import { ProjectArt, artBackground } from "@/components/home/ProjectArt";
+import { getProject } from "@/data/projects";
+import { projectGroups } from "@/data/projectGroups";
 import { achievements } from "@/data/achievements";
 import { siteConfig } from "@/data/site";
-import { displayName, focusAreas, entryProjects } from "@/data/home";
+import { displayName, focusAreas } from "@/data/home";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.siteName },
@@ -28,8 +29,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 const sections = [
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
+  { id: "projects", label: "Projects" },
   { id: "recognition", label: "Recognition" },
   { id: "contact", label: "Contact" },
 ];
@@ -37,11 +37,9 @@ const sections = [
 /** "Bandung, Indonesia" → "Bandung". */
 const city = (location: string) => location.split(",")[0];
 
-/** Awards and roles, newest first (the exchange already shows under Education). */
+/** Awards and roles, newest first. */
 function recognitionRows() {
-  const educationIds = new Set(education.map((e) => e.id));
-  return achievements
-    .filter((a) => !educationIds.has(a.id))
+  return [...achievements]
     .sort((a, b) => b.year - a.year)
     .map((a) => ({
       id: a.id,
@@ -117,74 +115,41 @@ export default function HomePage() {
 
           <Statement text={profile.tagline} />
 
-          {/* Experience */}
-          <section id="experience">
-            <StickyEntries
-              heading={<SectionHead title="Experience" subtitle="Selected Practice & Results" />}
-              count={experience.length}
-            >
-
-              {experience.map((job) => {
-                const result = job.result ?? job.achievements.join(" ");
-                return (
-                  <Entry
-                    key={job.id}
-                    logoSrc={job.logoSrc}
-                    title={`${job.role} — ${job.company}`}
-                    meta={`${job.period} · ${city(job.location)}`}
-                    summary={job.summary}
-                    tags={job.technologies}
-                    projectSlugs={entryProjects[job.id]}
-                    points={
-                      job.highlights ??
-                      job.responsibilities.map((text) => ({ text }))
-                    }
-                    result={
-                      result
-                        ? { label: "As a result", text: result }
-                        : undefined
-                    }
-                  />
-                );
-              })}
-            </StickyEntries>
-          </section>
-
-          <section id="education">
-            <StickyEntries
-              heading={<SectionHead title="Education" subtitle="Degrees & Exchange" />}
-              count={education.length}
-            >
-
-              {education.map((ed) => (
-                <Entry
-                  key={ed.id}
-                  logoSrc={ed.logoSrc}
-                  title={`${ed.degree}, ${ed.field} — ${ed.institution}`}
-                  meta={`${ed.period} · ${city(ed.location)}`}
-                  summary={ed.summary}
-                  projectSlugs={entryProjects[ed.id]}
-                  // Coursework shows as tags, or as the only point when there are no highlights.
-                  tags={ed.highlights.length ? ed.coursework : undefined}
-                  points={
-                    ed.highlights.length
-                      ? ed.highlights.map((text) => ({ text }))
-                      : ed.coursework?.length
-                        ? [
-                            {
-                              text: `Coursework in ${ed.coursework.join(", ")}.`,
-                            },
-                          ]
-                        : []
-                  }
-                  result={
-                    ed.grade
-                      ? { label: "Graduated with", text: ed.grade }
-                      : undefined
-                  }
-                />
-              ))}
-            </StickyEntries>
+          {/* Projects, grouped by where they were made (data/projectGroups.ts) */}
+          <section id="projects" className="home-groups">
+            {projectGroups.map((group) => (
+              <StickyEntries
+                key={group.id}
+                heading={<SectionHead title={group.organization} subtitle={group.subtitle} />}
+                count={group.items.length}
+              >
+                {group.items.map((item) => {
+                  const p = item.slug ? getProject(item.slug) : undefined;
+                  if (!p) return <BriefEntry key={item.title} {...item} />;
+                  return (
+                    <Entry
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      art={
+                        <span style={{ background: artBackground[p.slug] ?? "#f1efec" }}>
+                          <ProjectArt slug={p.slug} title={p.title} />
+                        </span>
+                      }
+                      title={p.title}
+                      meta={`${p.role} · ${p.duration}`}
+                      summary={p.summary}
+                      tags={p.technologies}
+                      points={p.features.map((f) => ({ title: f.title, text: f.description }))}
+                      result={
+                        p.outcomeSummary
+                          ? { label: "As a result", text: p.outcomeSummary }
+                          : undefined
+                      }
+                    />
+                  );
+                })}
+              </StickyEntries>
+            ))}
           </section>
 
           {/* Recognition */}

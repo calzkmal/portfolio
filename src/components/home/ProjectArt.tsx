@@ -10,6 +10,15 @@ export const artBackground: Record<string, string> = {
   seagis: "#d7e3e6",
   emodu: "#e8e1d6",
   hiroop: "#e9dcd8",
+  kumpul: "#e3e6d8",
+  lilo: "#d9d8de",
+  "catch-the-scott": "#d6e2e4",
+  "stack-house": "#ebe0d2",
+  "ai-automated-articles": "#dfe2ea",
+  seki: "#e2e5dc",
+  sashimi: "#dde5da",
+  fluxync: "#e6dde4",
+  seamon: "#d8e3e6",
 };
 
 function Label({ x, y, fill, children }: { x: number; y: number; fill: string; children: string }) {
@@ -132,10 +141,12 @@ function Hiroop() {
 }
 
 function Plain({ title }: { title: string }) {
+  // The name before " — " only, so long titles stay inside the card.
+  const name = title.split(" — ")[0];
   return (
-    <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label={title}>
-      <text x={40} y={190} fontSize={28} fill="#1f1d1c" fontFamily={FONT} fontWeight={300}>
-        {title}
+    <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label={name}>
+      <text x={40} y={190} fontSize={name.length > 16 ? 24 : 30} fill="#1f1d1c" fontFamily={FONT} fontWeight={300}>
+        {name}
       </text>
     </svg>
   );
