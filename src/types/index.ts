@@ -57,6 +57,10 @@ export interface Project {
   overview: string;
   /** Card thumbnail (path inside /public). */
   thumbnail?: string;
+  /** "cover" fills the frame and crops; "contain" shows the whole image on `thumbnailBg`. Defaults to "cover". */
+  thumbnailFit?: "cover" | "contain";
+  /** Colour behind a "contain" image, matched to the image's own edges. */
+  thumbnailBg?: string;
   thumbnailAlt: string;
   gallery: ProjectImage[];
   technologies: string[];

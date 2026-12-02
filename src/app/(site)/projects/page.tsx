@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { SectionHead } from "@/components/home/Entry";
-import { ProjectArt, artBackground } from "@/components/home/ProjectArt";
+import { ProjectArt, artFrameBackground } from "@/components/home/ProjectArt";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -21,11 +21,11 @@ export default function WorksPage() {
           {works.map((p, n) => (
             <li key={p.slug} data-reveal data-reveal-delay={(0.05 * n).toFixed(2)}>
               <Link href={`/projects/${p.slug}`}>
-                <span className="works-art" style={{ background: artBackground[p.slug] ?? "#f1efec" }} aria-hidden="true">
-                  <ProjectArt slug={p.slug} title={p.title} />
+                <span className="works-art" style={{ background: artFrameBackground(p) }} aria-hidden="true">
+                  <ProjectArt project={p} />
                 </span>
                 <span className="works-copy">
-                  <strong>{p.title.split(" — ")[0]}</strong>
+                  <strong>{p.title.split(" - ")[0]}</strong>
                   <span className="meta">
                     {p.category} · {p.year}
                   </span>

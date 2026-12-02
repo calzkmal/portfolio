@@ -9,7 +9,7 @@ import type { Project } from "@/types";
  * list is empty (problem, features, outcomes…) are hidden on the detail page.
  */
 
-const cover = (folder: string) => `/images/projects/${folder}/cover.svg`;
+const cover = (folder: string) => `/images/projects/${folder}/cover.webp`;
 
 /** Every project, including archived ones. Use `projects` below for anything shown on the site. */
 export const allProjects: Project[] = [
@@ -23,8 +23,10 @@ export const allProjects: Project[] = [
       "An environmental data pipeline for an iOS app that integrates IoT temperature readings with regional data, with data contracts and quality checks for traceable, hourly alignment.",
     overview:
       "Seagis is an iOS app backed by an environmental data pipeline. As Data Orchestrator, I built the pipeline that brings IoT temperature readings and regional data together, and used Spec-Driven Development to define the implementation scope and testable requirements.",
-    thumbnail: cover("seagis"),
-    thumbnailAlt: "Seagis iOS App project cover",
+    thumbnail: cover("apple/seagis"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#fefef1",
+    thumbnailAlt: "Seagis poster: why ice-ice matters, the team's journey, and the app map",
     gallery: [],
     technologies: ["Swift", "Python", "PostgreSQL", "Supabase", "GitHub", "Spec-Driven Development"],
     role: "Data Orchestrator",
@@ -54,15 +56,17 @@ export const allProjects: Project[] = [
   {
     slug: "hiroop",
     featured: true,
-    title: "Hiroop — Respiration Audio Classifier",
+    title: "Hiroop - Respiration Audio Classifier",
     category: "Machine Learning",
     year: "2024",
     summary:
       "A Flask API that processes WAV recordings and predicts five respiratory sound classes. Won 1st place at Turnamen Sains Data Nasional (TSDN) 2024.",
     overview:
       "Hiroop classifies respiratory sounds from audio recordings. I built the audio feature extraction pipeline and the Flask API that serves the model's predictions. The project won first place at Turnamen Sains Data Nasional (TSDN) 2024.",
-    thumbnail: cover("hiroop"),
-    thumbnailAlt: "Hiroop respiration audio classifier project cover",
+    thumbnail: cover("upi/hiroop"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#e7e6e9",
+    thumbnailAlt: "Hiroop's first-place certificate at TSDN 2024",
     gallery: [],
     technologies: ["Python", "Flask", "TensorFlow", "Keras", "Librosa", "NumPy", "REST API"],
     role: "Machine Learning Engineer",
@@ -94,14 +98,13 @@ export const allProjects: Project[] = [
   {
     slug: "emodu",
     featured: true,
-    title: "Emodu — LLM Fine-Tuning for Affective Text Generation",
+    title: "Emodu - LLM Fine-Tuning for Affective Text Generation",
     category: "AI Engineering",
     year: "2025",
     summary:
       "Llama 3.2 1B fine-tuned with LoRA to generate emotion-aware motivational text for students, improving BERTScore F1 from 0.6878 to 0.7238 over the base model.",
     overview:
       "Emodu generates motivational text for students that responds to how they feel. I fine-tuned Llama 3.2 1B with LoRA and evaluated it against the base model.",
-    thumbnail: cover("emodu"),
     thumbnailAlt: "Emodu LLM fine-tuning project cover",
     gallery: [],
     technologies: [
@@ -142,14 +145,17 @@ export const allProjects: Project[] = [
   },
   {
     slug: "kumpul",
-    title: ".kumpul — Textile Donation App",
+    title: ".kumpul - Textile Donation App",
     category: "iOS App",
     year: "2026",
     summary:
       "An iOS app and App Clip for textile-waste collection drives: organizers create and track events, and donors check their clothes with the camera and get a QR shipping label without installing the full app.",
     overview:
       ".kumpul helps textile-waste organizers run clothing collection events. Donors open an event through an App Clip, check whether their clothes are eligible using the camera, choose how to send them, and get a parcel label with a QR code. I built the on-device clothing scan and the label export.",
-    thumbnailAlt: ".kumpul project cover",
+    thumbnail: cover("apple/kumpul"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#ffffff",
+    thumbnailAlt: ".kumpul logo",
     gallery: [],
     technologies: ["Swift", "SwiftUI", "App Clips", "Vision", "XcodeGen", "Fastlane", "SwiftLint"],
     role: "iOS Developer",
@@ -184,14 +190,17 @@ export const allProjects: Project[] = [
   },
   {
     slug: "lilo",
-    title: "LILO — Lights In Lights Out",
+    title: "LILO - Lights In Lights Out",
     category: "Game Development",
     year: "2026",
     summary:
       "A mobile survival horror game set in a dark office: find each floor's access key, keep the flashlight charged and reach the exit while a creature hunts by sound.",
     overview:
       "LILO is a mobile survival horror game. The player explores three office floors, searches for the access key and spare batteries, and escapes while avoiding a creature that reacts to noise. I was the game developer on a team of six.",
-    thumbnailAlt: "LILO project cover",
+    thumbnail: cover("apple/LILO"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#000000",
+    thumbnailAlt: "LILO title screen",
     gallery: [],
     technologies: ["Unity 6", "C#", "Universal Render Pipeline", "TestFlight"],
     role: "Game Developer",
@@ -222,14 +231,16 @@ export const allProjects: Project[] = [
   },
   {
     slug: "catch-the-scott",
-    title: "Catch The Scott — iPhone Fishing Rod",
+    title: "Catch The Scott - iPhone Fishing Rod",
     category: "Game Development",
     year: "2026",
     summary:
       "A fishing game where an iPhone becomes the rod: it streams motion over Bluetooth to a RealityKit scene on a Mac, and the fight comes back as haptics.",
     overview:
       "Catch The Scott splits a fishing game across two devices. The iPhone is the rod, a physical controller you cast and reel with. The Mac is the world, where the lake, the fish and the whole game live. I built the motion pipeline, the Bluetooth link between the two and the game on the Mac.",
-    thumbnailAlt: "Catch The Scott project cover",
+    thumbnail: cover("apple/catch-the-scott"),
+    thumbnailFit: "cover",
+    thumbnailAlt: "Catch The Scott title screen",
     gallery: [],
     technologies: [
       "Swift",
@@ -267,14 +278,17 @@ export const allProjects: Project[] = [
   },
   {
     slug: "stack-house",
-    title: "Stack House — Card Puzzle Game",
+    title: "Stack House - Card Puzzle Game",
     category: "Game Development",
     year: "2026",
     summary:
       "A falling-card puzzle game for iPhone where poker hands clear the board. Won 3rd place at the Academy-level Very Disco Local Game Jam.",
     overview:
       "Stack House is a single-player arcade puzzle for iPhone. Playing cards fall onto a 5×10 board, and lining up poker hands across or down clears them. Gravity pulls the rest down into cascades, Jokers rescue a bad board, and Frenzy changes the pace.",
-    thumbnailAlt: "Stack House project cover",
+    thumbnail: cover("apple/stackhouse"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#a1907c",
+    thumbnailAlt: "Stack House key art with the game on iPhone",
     gallery: [],
     technologies: ["Swift", "SwiftUI", "SpriteKit", "XcodeGen", "XCTest"],
     role: "Game Developer",
@@ -316,7 +330,10 @@ export const allProjects: Project[] = [
       "An AI-powered financial content platform: 4 production workflows and 20+ AI agents that turn market data and news into published articles, at about half the scraping cost.",
     overview:
       "A content platform that researches, writes and checks financial market articles with AI agents. I architected the workflows, from collecting market data and news to a final verification gate before publishing.",
-    thumbnailAlt: "AI Automated Articles project cover",
+    thumbnail: cover("senja"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#171717",
+    thumbnailAlt: "AI Automated Articles workflow diagram",
     gallery: [],
     technologies: [
       "n8n",
@@ -363,7 +380,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: "seki",
-    title: "SEKI — Economic & Financial Statistics Dashboard",
+    title: "SEKI - Economic & Financial Statistics Dashboard",
     category: "Data Analytics",
     year: "2025",
     summary:
@@ -402,14 +419,17 @@ export const allProjects: Project[] = [
   },
   {
     slug: "sashimi",
-    title: "Sashimi — Market Intelligence Dashboard",
+    title: "Sashimi - Market Intelligence Dashboard",
     category: "Data Analytics",
     year: "2025",
     summary:
       "Sales Analytics & Strategic Holistic Integrated Marketing Intelligence: five Tableau dashboards that put national statistics on demography, economy and workforce next to sales, to plan demand creation by region.",
     overview:
       "Demand creation planning ran without analysis because there was no time to gather external data. I wrote the business requirements for Sashimi and built it: a datamart of national statistics from 2015 to 2024 and five linked Tableau dashboards that compare regions alongside sales.",
-    thumbnailAlt: "Sashimi dashboard project cover",
+    thumbnail: cover("kalbe/sashimi"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#ffffff",
+    thumbnailAlt: "Sashimi National Demography dashboard",
     gallery: [],
     technologies: ["Python", "Google Sheets", "Tableau", "Tableau Server", "Mapbox"],
     role: "Business Insight & Data Science Intern",
@@ -444,14 +464,17 @@ export const allProjects: Project[] = [
   },
   {
     slug: "fluxync",
-    title: "Fluxync — NSFW Image Detection",
+    title: "Fluxync - NSFW Image Detection",
     category: "Machine Learning",
     year: "2024",
     summary:
       "A binary image classifier that flags NSFW images, using MobileNetV2 transfer learning to reach 95.3% test accuracy, up from 78.2% for the first model.",
     overview:
       "Fluxync classifies images as neutral or NSFW. I trained a first CNN, then moved to transfer learning with MobileNetV2 after testing NASNetMobile and ResNet50V2, and served the model through an API.",
-    thumbnailAlt: "Fluxync project cover",
+    thumbnail: cover("upi/fluxync"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#0e1116",
+    thumbnailAlt: "Fluxync logo",
     gallery: [],
     technologies: ["Python", "TensorFlow", "Keras", "MobileNetV2", "FastAPI"],
     role: "Machine Learning Engineer",
@@ -480,14 +503,17 @@ export const allProjects: Project[] = [
   },
   {
     slug: "seamon",
-    title: "SEAmon — Seaweed Farm Trend Atlas",
+    title: "SEAmon - Seaweed Farm Trend Atlas",
     category: "Data Engineering",
     year: "2026",
     summary:
       "A web atlas for NASA Space Apps 2026 that shows how the sea around Southeast Asian seaweed farms has changed from 2003 to 2024, using NASA and Copernicus data and a trend test for each variable.",
     overview:
       "SEAmon answers the NASA Space Apps 2026 challenge \"Be An Earth System Trend Detective!\". Users pick a variable and a farming region, see its time series from 2003 to 2024, and get a trend with its rate of change and significance, plus what it means for the seaweed grown there. I built the data side: the extractor that pulls NASA and Copernicus data into Supabase, the long-term trend analysis, and the Trend Detective flow in the dashboard.",
-    thumbnailAlt: "SEAmon project cover",
+    thumbnail: cover("nasa/seamon"),
+    thumbnailFit: "contain",
+    thumbnailBg: "#081823",
+    thumbnailAlt: "SEAmon globe over Southeast Asia",
     gallery: [],
     technologies: ["Python", "NASA MUR SST", "GPM IMERG", "NASA POWER", "Copernicus Marine", "Supabase", "three.js", "Cloudflare Workers"],
     role: "Data Engineer",

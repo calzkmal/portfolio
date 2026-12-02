@@ -9,7 +9,7 @@
   \pdfgentounicode=1 % keeps the PDF text readable by ATS
 \fi
 \usepackage{XCharter} % same font in pdfLaTeX (Overleaf) and XeTeX (Tectonic)
-\usepackage[top=1.0cm,bottom=1.0cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage[top=0.8cm,bottom=0.7cm,left=1.4cm,right=1.4cm]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
@@ -20,9 +20,9 @@
 \setlength{\parskip}{0pt}
 
 \titleformat{\section}{\normalsize\bfseries}{}{0pt}{\MakeUppercase}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
 
-\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,parsep=0pt,topsep=1pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,parsep=0pt,topsep=0pt}
 
 % ---------- Commands ----------
 % \entry{Organization}{Location}{Role}{Date}
@@ -39,7 +39,7 @@
 \newcommand{\shortentry}[3]{%
   \textbf{#1} $\cdot$ \textit{#2}\hfill #3\par
 }
-\newcommand{\entrygap}{\vspace{3pt}}
+\newcommand{\entrygap}{\vspace{2pt}}
 
 
 \begin{document}
@@ -57,7 +57,7 @@
 
 % ---------- Summary ----------
 \section{Professional Summary}
-Software engineering graduate who enjoys exploring how ideas can become useful things. I’ve worked across AI, automation, data, and mobile apps, and I like learning by building, trying different approaches, and making technology work for people.
+Software engineering graduate who turns ideas into working products across AI, automation, data, and mobile apps. I learn by building, trying different approaches, and making technology work for people.
 
 % ---------- Experience ----------
 \section{Work Experience}
@@ -76,18 +76,19 @@ Software engineering graduate who enjoys exploring how ideas can become useful t
       {AI Automation $\cdot$ Contract}{Nov 2025 -- Aug 2026}
 \textbf{Technologies:} JavaScript, n8n, LangChain agents (OpenRouter), Firecrawl, Supabase, Google APIs, Claude Code\par
 \begin{itemize}
-  \item Architected an AI-powered financial content platform with 4 production workflows and 20+ AI agents, including a two-stage pipeline that turns market APIs and scraped news into forecast articles via 9 section agents.
-  \item Reduced web scraping costs by $\sim$50\% via relevance filtering and deduplication and trimmed LLM token usage.
-  \item Enforced output quality with typed JSON contracts, 18+ prompt modules, 10+ QA reviewers, and a fail-closed gate.
+  \item Architected 4 production workflows with 20+ AI agents, turning market APIs and scraped news into articles.
+  \item Cut web scraping costs by $\sim$50\% with relevance filtering and deduplication, and trimmed LLM token usage.
   \item Built a Claude Code skill that produced 53 fact-checked technical-analysis guides end to end from a Jira queue.
 \end{itemize}
 \entrygap
 
 \entry{Kalbe Nutritionals (PT Sanghiang Perkasa)}{Jakarta, Indonesia}
       {Business Insight and Data Scientist Intern $\cdot$ Internship}{Mar 2025 -- Sep 2025}
+\textbf{Technologies:} Python, Google Sheets, Tableau, Tableau Server\par
 \begin{itemize}
   \item Automated API-based data collection, reducing processing time to under 1 minute.
-  \item Developed 5+ dashboards integrating internal and external data to support business decisions.
+  \item Built a datamart of national statistics (2015--2024) and 5 linked Tableau dashboards for regional demand planning.
+  \item Built a dashboard of 12 categories of Indonesia's economic and financial statistics, published to Tableau Server.
 \end{itemize}
 
 % ---------- Projects ----------
@@ -96,8 +97,9 @@ Software engineering graduate who enjoys exploring how ideas can become useful t
 \project{Emodu -- LLM Fine-Tuning for Affective Text Generation}{AI Engineer}{Dec 2024 -- Jan 2025}
         {Python, Llama 3.2 1B, Unsloth, PEFT/LoRA, Ollama, FastAPI, Hugging Face}
 \begin{itemize}
-  \item Fine-tuned Llama 3.2 1B using LoRA to generate emotion-aware motivational text for students.
-  \item Evaluated the model on 112 test examples, improving BERTScore F1 from 0.6878 to 0.7238 against base model.
+  \item Fine-tuned Llama 3.2 1B with LoRA (Unsloth, PEFT) to generate emotion-aware motivational text for students.
+  \item Evaluated it on 112 test examples with ROUGE and BERTScore, raising BERTScore F1 from 0.6878 to 0.7238.
+  \item Served the fine-tuned model locally with Ollama behind a FastAPI endpoint.
 \end{itemize}
 \entrygap
 
@@ -105,8 +107,9 @@ Software engineering graduate who enjoys exploring how ideas can become useful t
         {Python, TensorFlow, Keras, Librosa, NumPy, Flask}
 % TODO: add model performance (accuracy / macro F1 on the test set)
 \begin{itemize}
-  \item Built a five-class respiratory sound classifier on 162-dim Librosa features (MFCC, Mel, chroma, ZCR, RMS).
-  \item Served the Keras model through a Flask REST endpoint that accepts WAV uploads and returns per-class probabilities.
+  \item Built an audio feature pipeline extracting 162-dim Librosa features (MFCC, Mel, chroma, ZCR, RMS).
+  \item Trained a five-class respiratory sound classifier with TensorFlow and Keras on those features.
+  \item Served the model through a Flask REST endpoint that accepts WAV uploads and returns per-class probabilities.
 \end{itemize}
 \entrygap
 
@@ -116,6 +119,7 @@ Software engineering graduate who enjoys exploring how ideas can become useful t
 \begin{itemize}
   \item Trained a MobileNetV2 transfer-learning classifier on 8,320 images after testing NASNetMobile and ResNet50V2.
   \item Reached 95.3\% test accuracy on 1,280 held-out images, up from 78.2\% for the initial model.
+  \item Served the classifier through a FastAPI endpoint for image predictions.
 \end{itemize}
 \entrygap
 
@@ -123,6 +127,8 @@ Software engineering graduate who enjoys exploring how ideas can become useful t
         {Next.js, React, TypeScript, Tailwind CSS, Lenis, Vercel}
 \begin{itemize}
   \item Redesigned the site into a responsive single-scroll home page with Lenis smooth scrolling and scroll-driven motion.
+  \item Organized 12 project case studies by organization, statically generated from typed TypeScript data.
+  \item Built sticky section headings with a live counter, plus reduced-motion fallbacks for accessibility.
 \end{itemize}
 
 % ---------- Education ----------

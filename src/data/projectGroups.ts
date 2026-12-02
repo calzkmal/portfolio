@@ -47,7 +47,6 @@ export const projectGroups: ProjectGroup[] = [
     subtitle: "AI Automation · 2025–2026",
     items: [
       { slug: "ai-automated-articles", title: "AI Automated Articles" },
-      { title: "After Effect Automation" },
     ],
   },
   {

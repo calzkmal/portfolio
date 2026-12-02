@@ -6,7 +6,7 @@ import type { Profile } from "@/types";
 export const profile: Profile = {
   name: "Calzy Akmal Indyramdhani",
   initials: "C",
-  title: "Software Engineer — AI Automation & Data",
+  title: "Software Engineer - AI Automation & Data",
   tagline: "I turn complex ideas into practical solution through comprehensive research.",
   intro:
     "Software Engineering graduate with experience building AI-powered automation, data pipelines and LLM applications. Skilled in Python, n8n and API integration.",

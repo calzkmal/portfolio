@@ -1,0 +1,163 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \input{glyphtounicode}
+  \pdfgentounicode=1 % keeps the PDF text readable by ATS
+\fi
+\usepackage{XCharter} % same font in pdfLaTeX (Overleaf) and XeTeX (Tectonic)
+\usepackage[top=0.8cm,bottom=0.7cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Layout ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{\MakeUppercase}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,parsep=0pt,topsep=0pt}
+
+% ---------- Commands ----------
+% \entry{Organization}{Location}{Role}{Date}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\par
+  \textit{#3}\hfill #4\par
+}
+% \project{Name}{Role}{Date}{Technologies}
+\newcommand{\project}[4]{%
+  \textbf{#1} $\cdot$ \textit{#2}\hfill #3\par
+  \textbf{Technologies:} #4\par
+}
+% \shortentry{Organization}{Role}{Date}  (one line, for activities)
+\newcommand{\shortentry}[3]{%
+  \textbf{#1} $\cdot$ \textit{#2}\hfill #3\par
+}
+\newcommand{\entrygap}{\vspace{2pt}}
+
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\LARGE\bfseries Calzy Akmal Indyramdhani}\\[4pt]
+  \small
+  Bandung, Indonesia \ \textbar\ 
+  \href{mailto:calzkmal@gmail.com}{calzkmal@gmail.com} \ \textbar\ 
+  \href{https://linkedin.com/in/calzkmal}{linkedin.com/in/calzkmal} \ \textbar\ 
+  \href{https://github.com/calzkmal}{github.com/calzkmal} \ \textbar\ 
+  \href{https://caindyramdhani.vercel.app/}{caindyramdhani.vercel.app}
+\end{center}
+
+% ---------- Summary ----------
+\section{Professional Summary}
+Software engineering graduate working across AI, Machine Learning, and Data Engineering. I enjoy taking a problem from raw data to a working model or pipeline, and I learn best by building things people actually use.
+
+% ---------- Experience ----------
+\section{Work Experience}
+
+\entry{Apple Developer Academy @ UC Jakarta}{Jakarta, Indonesia}
+      {iOS Developer Learner $\cdot$ Contract}{Mar 2026 - Present}
+\textbf{Technologies:} Python, SQL, PostgreSQL, Supabase, Swift, SwiftUI, Vision\par
+\begin{itemize}
+  \item Built the data backend for Seagis: IoT ingestion, regional ocean data adapters, and hourly quality alignment.
+  \item Collected clothing images and trained on-device models for .kumpul to recognize garment types and accessories.
+  \item Led development in 4 team challenges from idea to TestFlight build, reaching 100+ testers.
+\end{itemize}
+\entrygap
+
+\entry{Kalbe Nutritionals (PT Sanghiang Perkasa)}{Jakarta, Indonesia}
+      {Business Insight and Data Scientist Intern $\cdot$ Internship}{Mar 2025 - Sep 2025}
+\textbf{Technologies:} Python, REST APIs, Google Sheets, Tableau, Tableau Server\par
+\begin{itemize}
+  \item Automated API-based collection of macroeconomic data, reducing processing time to under 1 minute.
+  \item Built a datamart joining internal sales data with national statistics, feeding 5+ dashboards for business decisions.
+  \item Processed 12 categories of Indonesia's economic and financial statistics (SEKI) into an analysis-ready dataset.
+\end{itemize}
+\entrygap
+
+\entry{PT Senja Solusi}{Bandung, Indonesia}
+      {AI Automation $\cdot$ Contract}{Nov 2025 - Aug 2026}
+\textbf{Technologies:} JavaScript, n8n, LangChain agents (OpenRouter), Firecrawl, Supabase, Google APIs\par
+\begin{itemize}
+  \item Architected 4 production workflows with 20+ AI agents, turning market APIs and scraped news into articles.
+  \item Cut web scraping costs by $\sim$50\% with relevance filtering and deduplication, and trimmed LLM token usage.
+  \item Enforced typed JSON data contracts between workflow stages, with a fail-closed verification gate.
+\end{itemize}
+
+% ---------- Projects ----------
+\section{Projects}
+
+\project{.kumpul - On-Device Clothing and Accessory Recognition}{ML Engineer}{Aug 2026 - Sep 2026}
+        {Swift, Vision (FeaturePrint), linear classifiers, App Clips}
+\begin{itemize}
+  \item Collected clothing images and trained classifiers on FeaturePrint for 6 garment types and 5 accessories.
+  \item Retrained on full frames and recalibrated thresholds after crop-based thresholds falsely flagged 77\% of images.
+  \item Added a garment-count head that rejects multi-garment photos, and shipped the models on device in the App Clip.
+\end{itemize}
+\entrygap
+
+\project{Seagis - Environmental Data Backend for Seaweed Farms}{Data Orchestrator}{Oct 2026 - Nov 2026}
+        {Python, SQL, PostgreSQL, Supabase Edge Functions, Copernicus Marine, Open-Meteo}
+\begin{itemize}
+  \item Designed a 28-table PostgreSQL schema across 6 schemas with lineage from raw payload to quality snapshot.
+  \item Built a temperature API for IoT sensors with packet receipts, so resent packets never create duplicate readings.
+  \item Built Copernicus Marine and Open-Meteo adapters and an hourly alignment pipeline with quality flags.
+\end{itemize}
+\entrygap
+
+\project{Sashimi - Market Intelligence Datamart (Kalbe Nutritionals)}{BI \& Data Science Intern}{Apr 2025 - Jul 2025}
+        {Python, Google Sheets, Tableau, Tableau Server, Mapbox}
+\begin{itemize}
+  \item Wrote the business requirements for combining external statistics with internal sales data.
+  \item Collected and transformed 2015--2024 BPS data (12+ indicators, from inflation to regional GDP) into a datamart.
+  \item Built 5 linked Tableau dashboards comparing regions down to subdistrict level, published to Tableau Server.
+\end{itemize}
+\entrygap
+
+\project{Emodu - LLM Fine-Tuning for Affective Text Generation}{AI Engineer}{Dec 2024 - Jan 2025}
+        {Python, Llama 3.2 1B, Unsloth, PEFT/LoRA, Ollama, FastAPI, Hugging Face}
+\begin{itemize}
+  \item Fine-tuned Llama 3.2 1B with LoRA (Unsloth, PEFT) to generate emotion-aware motivational text for students.
+  \item Evaluated it on 112 test examples with ROUGE and BERTScore, raising BERTScore F1 from 0.6878 to 0.7238.
+  \item Served the fine-tuned model locally with Ollama behind a FastAPI endpoint.
+\end{itemize}
+
+% ---------- Education ----------
+\section{Education}
+
+\shortentry{Universitas Pendidikan Indonesia}{B.Sc. in Software Engineering, GPA 3.90 / 4.00}{Aug 2021 - Jan 2025}
+\textbf{Relevant coursework:} Data Structures and Algorithms, Machine Learning, Artificial Intelligence.\par
+\entrygap
+
+\shortentry{University of Western Ontario, Canada}{Student Exchange (IISMA), Social Sciences}{Sep 2023 - Dec 2023}
+
+% ---------- Leadership ----------
+\section{Leadership \& Activities}
+
+\shortentry{IISMA Alumni Club}{Record Keeper}{Jan 2025 - Dec 2025}
+\begin{itemize}
+  \item Integrated three platforms to streamline data collection and delivered 3+ monthly reports for stakeholder decisions.
+\end{itemize}
+
+\shortentry{Himpunan Mahasiswa Rekayasa Perangkat Lunak}{Executive Head}{Jan 2023 - Dec 2023}
+\begin{itemize}
+  \item Led eight departments and 50+ members, achieving 80\% stakeholder satisfaction across 20+ work programs.
+\end{itemize}
+
+% ---------- Additional ----------
+\section{Skills \& Awards}
+
+\textbf{AI / ML:} LLM fine-tuning (LoRA, PEFT), AI agents, computer vision, transfer learning, Hugging Face, TensorFlow, Keras\par
+\textbf{Data Engineering:} ETL pipelines, data modeling, data contracts, data quality checks, lineage, API ingestion\par
+\textbf{Tools:} Python, SQL, PostgreSQL, Supabase, Git, n8n, Tableau\par
+\textbf{Languages:} Indonesian (native), English (professional proficiency)\par
+\textbf{Awards:} 1st Place, TSDN 2024 (Data Academy); 3rd Place, Very Disco Local Game Jam (Apple Developer Academy)
+
+\end{document}

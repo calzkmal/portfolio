@@ -13,7 +13,7 @@ import { SiteFooter } from "@/components/home/SiteFooter";
 import { ReturnPoint } from "@/components/home/ReturnPoint";
 import { bodyFont, displayFont } from "@/components/home/fonts";
 import { profile } from "@/data/profile";
-import { ProjectArt, artBackground } from "@/components/home/ProjectArt";
+import { ProjectArt, artFrameBackground } from "@/components/home/ProjectArt";
 import { getProject } from "@/data/projects";
 import { projectGroups } from "@/data/projectGroups";
 import { achievements } from "@/data/achievements";
@@ -131,8 +131,8 @@ export default function HomePage() {
                       key={p.slug}
                       href={`/projects/${p.slug}`}
                       art={
-                        <span style={{ background: artBackground[p.slug] ?? "#f1efec" }}>
-                          <ProjectArt slug={p.slug} title={p.title} />
+                        <span style={{ background: artFrameBackground(p) }}>
+                          <ProjectArt project={p} />
                         </span>
                       }
                       title={p.title}

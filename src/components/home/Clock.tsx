@@ -18,7 +18,7 @@ function now(timeZone: string) {
   return { date: `${parts.day}.${parts.month}`, time: `${parts.hour}:${parts.minute} ${String(parts.dayPeriod).toUpperCase()}` };
 }
 
-/** "Now is 21.11, 06:50 PM in Bandung" — local time. */
+/** "Now is 21.11, 06:50 PM in Bandung" - local time. */
 export function Clock({ city, country, timeZone }: { city: string; country: string; timeZone: string }) {
   const [value, setValue] = useState<{ date: string; time: string } | null>(null);
 

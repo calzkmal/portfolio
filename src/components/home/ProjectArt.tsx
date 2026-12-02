@@ -1,3 +1,6 @@
+import type { Project } from "@/types";
+
+
 /**
  * Cover art for the Works cards, drawn from each project's own subject.
  * Seagis and Hiroop are illustrations (labelled so); Emodu plots its real BERTScore results.
@@ -30,7 +33,7 @@ function Label({ x, y, fill, children }: { x: number; y: number; fill: string; c
 }
 
 function Seagis() {
-  // 24 hourly temperature readings on one scale (26–31 °C) — an illustration of the hourly alignment.
+  // 24 hourly temperature readings on one scale (26–31 °C) - an illustration of the hourly alignment.
   const ink = "#1f3b45";
   const [x0, x1, y0, y1, lo, hi] = [40, 370, 250, 110, 26, 31];
   const temps = Array.from(
@@ -141,8 +144,8 @@ function Hiroop() {
 }
 
 function Plain({ title }: { title: string }) {
-  // The name before " — " only, so long titles stay inside the card.
-  const name = title.split(" — ")[0];
+  // The name before " - " only, so long titles stay inside the card.
+  const name = title.split(" - ")[0];
   return (
     <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label={name}>
       <text x={40} y={190} fontSize={name.length > 16 ? 24 : 30} fill="#1f1d1c" fontFamily={FONT} fontWeight={300}>
@@ -152,7 +155,29 @@ function Plain({ title }: { title: string }) {
   );
 }
 
-export function ProjectArt({ slug, title }: { slug: string; title: string }) {
+type ArtProject = Pick<Project, "slug" | "title" | "thumbnail" | "thumbnailFit" | "thumbnailBg">;
+
+/** Background for the frame around a project's art. */
+export function artFrameBackground(p: ArtProject): string {
+  if (p.thumbnail) return p.thumbnailBg ?? "#f1efec";
+  return artBackground[p.slug] ?? "#f1efec";
+}
+
+export function ProjectArt({ project }: { project: ArtProject }) {
+  const { slug, title, thumbnail } = project;
+  if (thumbnail) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- static files, already sized and compressed
+      <img
+        className="project-photo"
+        src={thumbnail}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={{ objectFit: project.thumbnailFit ?? "cover" }}
+      />
+    );
+  }
   if (slug === "seagis") return <Seagis />;
   if (slug === "emodu") return <Emodu />;
   if (slug === "hiroop") return <Hiroop />;
