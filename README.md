@@ -1,4 +1,4 @@
-# Calzy Akmal Indyramdhani — Portfolio
+# Calzy Akmal Indyramdhani - Portfolio
 
 My personal portfolio website. It covers my work in AI-powered automation, data pipelines, LLM applications and iOS development.
 

@@ -8,7 +8,7 @@ export const achievements: Achievement[] = [
   {
     id: "very-disco-game-jam",
     category: "Competition",
-    title: "3rd Place — Very Disco Local Game Jam",
+    title: "3rd Place - Very Disco Local Game Jam",
     organization: "Apple Developer Academy @ UC Jakarta",
     date: "2026",
     year: 2026,
@@ -17,7 +17,7 @@ export const achievements: Achievement[] = [
   {
     id: "tsdn-2024",
     category: "Competition",
-    title: "1st Place — Turnamen Sains Data Nasional (TSDN) 2024",
+    title: "1st Place - Turnamen Sains Data Nasional (TSDN) 2024",
     organization: "Data Academy",
     date: "2024",
     year: 2024,
@@ -27,7 +27,7 @@ export const achievements: Achievement[] = [
   {
     id: "iisma-alumni-club",
     category: "Organization",
-    title: "Record Keeper — IISMA Alumni Club",
+    title: "Record Keeper - IISMA Alumni Club",
     organization: "IISMA Alumni Club",
     date: "Jan 2025 – Dec 2025",
     year: 2025,
@@ -37,7 +37,7 @@ export const achievements: Achievement[] = [
   {
     id: "himarpl",
     category: "Organization",
-    title: "Executive Lead — Himpunan Mahasiswa Rekayasa Perangkat Lunak",
+    title: "Executive Lead - Himpunan Mahasiswa Rekayasa Perangkat Lunak",
     organization: "Universitas Pendidikan Indonesia",
     date: "Jan 2023 – Dec 2023",
     year: 2023,
@@ -47,7 +47,7 @@ export const achievements: Achievement[] = [
   {
     id: "western-exchange",
     category: "Other",
-    title: "Student Exchange — University of Western Ontario",
+    title: "Student Exchange - University of Western Ontario",
     organization: "University of Western Ontario",
     date: "Sep 2023 – Dec 2023",
     year: 2023,

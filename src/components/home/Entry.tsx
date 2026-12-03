@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { EntryProjects } from "./EntryProjects";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
 /** Centred section title with its "+subtitle" line; both reveal on scroll. */
 export function SectionHead({
@@ -21,42 +21,59 @@ export function SectionHead({
 
 const delay = (n: number) => (0.08 * n).toFixed(2);
 
+/** A project without a case study yet: its title, plus a line or two when known. */
+export function BriefEntry({
+  title,
+  meta,
+  summary,
+}: {
+  title: string;
+  meta?: string;
+  summary?: string;
+}) {
+  return (
+    <article className="home-job home-job-brief" data-reveal>
+      <h3>{title}</h3>
+      {meta && <p className="home-meta">{meta}</p>}
+      {summary && <p className="home-sum">{summary}</p>}
+    </article>
+  );
+}
+
 /**
- * One Experience or Education entry: logo, title and details on the left,
+ * One project on the home page: cover art, title and details on the left,
  * numbered points and a closing result line on the right.
  */
 export function Entry({
-  logoSrc,
+  art,
+  href,
   title,
   meta,
   summary,
   tags,
   points,
   result,
-  projectSlugs,
 }: {
-  logoSrc?: string;
+  art?: ReactNode;
+  href: string;
   title: string;
   meta: string;
   summary: string;
   tags?: string[];
-  projectSlugs?: string[];
   points: { title?: string; text: string }[];
   result?: { label: string; text: string };
 }) {
   return (
     <article className="home-job">
       <div className="home-job-side" data-reveal>
-        {logoSrc && (
-          <Image
-            className="home-organization-logo"
-            src={logoSrc}
-            alt=""
-            width={112}
-            height={112}
-          />
+        {art && (
+          <Link className="home-job-art" href={href} tabIndex={-1} aria-hidden="true">
+            {art}
+          </Link>
         )}
-        <h3>{title}</h3>
+        <h3>
+          <Link href={href}>{title}</Link>
+        </h3>
         <p className="home-meta">{meta}</p>
         <p className="home-sum">{summary}</p>
         {tags && tags.length > 0 && (
@@ -82,8 +99,12 @@ export function Entry({
             {result.label}: <span>{result.text}</span>
           </li>
         )}
+        <li data-reveal data-reveal-delay={delay(points.length + 2)}>
+          <Link className="home-job-link" href={href}>
+            Read the case study <span aria-hidden="true">↗</span>
+          </Link>
+        </li>
       </ol>
-      {projectSlugs && <EntryProjects slugs={projectSlugs} />}
     </article>
   );
 }

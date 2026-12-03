@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { Parallax } from "@/components/home/Parallax";
-import { ProjectArt, artBackground } from "@/components/home/ProjectArt";
+import { ProjectArt, artFrameBackground } from "@/components/home/ProjectArt";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { BackLink } from "@/components/page/BackLink";
 
@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const [name, subtitle] = project.title.split(" — ");
+  const [name, subtitle] = project.title.split(" - ");
   const facts = [
     { label: "Role", value: project.role },
     { label: "Period", value: project.duration },
@@ -151,10 +151,18 @@ export default async function ProjectPage({ params }: PageProps) {
         )}
       </header>
 
-      <figure className="case-visual" style={{ background: artBackground[project.slug] ?? "#f1efec" }} data-reveal>
-        <Parallax strength={-24}>
-          <ProjectArt slug={project.slug} title={project.title} />
-        </Parallax>
+      <figure
+        className={project.thumbnail ? "case-visual case-visual-photo" : "case-visual"}
+        style={{ background: artFrameBackground(project) }}
+        data-reveal
+      >
+        {project.thumbnail ? (
+          <ProjectArt project={project} />
+        ) : (
+          <Parallax strength={-24}>
+            <ProjectArt project={project} />
+          </Parallax>
+        )}
       </figure>
 
       <div className="home-col">
