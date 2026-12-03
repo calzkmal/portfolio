@@ -1,0 +1,322 @@
+/*
+ * /print: the home page design laid out as A4-landscape sheets (297 × 210 mm).
+ * Builds on home.css; sizes here are fixed instead of viewport-based so the PDF
+ * looks the same whatever window it is printed from.
+ */
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+html,
+body:has(.print) {
+  background: #d9d6d2;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print {
+  background: transparent;
+}
+.print .contents {
+  display: contents;
+}
+
+/* ---------- Sheet ---------- */
+.print .sheet {
+  position: relative;
+  width: 297mm;
+  height: 210mm;
+  margin: 0 auto 24px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+  break-after: page;
+  page-break-after: always;
+}
+.print .sheet:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+@media print {
+  html,
+  body:has(.print) {
+    background: none;
+  }
+  .print .sheet {
+    margin: 0;
+  }
+}
+
+/* The fixed rail and clock of the web page become a quiet line at the top of every sheet. */
+.sheet-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 28px;
+  font-size: 13px;
+  color: var(--muted);
+  z-index: 2;
+}
+.sheet-top span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--ink);
+}
+.sheet-top i {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ---------- Cover (About hero) ---------- */
+.print .sheet-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.print .sheet-hero .home-hero-name {
+  padding-bottom: 56px;
+}
+.print .home-bigname {
+  font-size: 92px;
+}
+.print .sheet-hero .home-hero-intro {
+  width: 420px;
+  padding: 0;
+  gap: 20px;
+}
+.print .home-polaroid {
+  width: 230px;
+}
+.print .home-polaroid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.print .home-chips li {
+  font-size: 12px;
+}
+
+/* ---------- Statement ---------- */
+.print .sheet-statement {
+  display: grid;
+  place-items: center;
+}
+.print .sheet-statement p {
+  max-width: 18ch;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-size: 64px;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+/* ---------- Organization opener ---------- */
+.print .sheet-group {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.print .home-head {
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+.print .home-head h2 {
+  font-size: 64px;
+}
+.group-list {
+  width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.group-list li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.group-list em {
+  font-style: normal;
+  color: var(--accent);
+}
+.group-list .o {
+  color: var(--muted);
+}
+
+/* ---------- Project sheet ---------- */
+.print .sheet-project {
+  display: grid;
+  align-items: center;
+  padding: 64px 72px 40px;
+}
+.print .sheet-project .home-job {
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 72px;
+  padding: 0;
+}
+.print .home-job-art {
+  max-width: none;
+  width: 400px;
+}
+.print .home-job-art > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.print .home-job h3 {
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.print .home-sum {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.print .home-job-side {
+  gap: 12px;
+}
+.print-right {
+  display: grid;
+  gap: 28px;
+  align-content: center;
+}
+.print .home-points {
+  gap: 16px;
+  padding: 0;
+}
+.print .home-points li {
+  max-width: 52ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.print-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.print-stats dt {
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.print-stats dd {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.print .home-job-link {
+  color: var(--accent);
+  font-size: 14px;
+}
+.print .home-job-link small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+/* ---------- Recognition ---------- */
+.print .sheet-recognition {
+  display: grid;
+  align-content: center;
+}
+.print .sheet-recognition .home-col {
+  width: 780px;
+}
+
+/* ---------- Contact (dark footer) ---------- */
+.print .sheet-dark {
+  background: var(--night);
+  color: var(--night-ink);
+}
+.sheet-dark .sheet-top {
+  color: var(--night-muted);
+}
+.sheet-dark .sheet-top span:first-child::before {
+  background: var(--night-ink);
+}
+.sheet-dark .sheet-top i {
+  color: inherit;
+}
+.print .sheet-footer .home-foot-body {
+  position: absolute;
+  inset: 0;
+  padding-bottom: 96px;
+}
+.print .home-socials a {
+  color: var(--night-ink);
+}
+.print .home-socials small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--night-muted);
+}
+
+/*
+ * A printed A4 sheet is ~1123px wide, close enough that Chrome can apply home.css's
+ * narrow (max-width: 1080px) layout. Pin the wide layout here instead.
+ */
+.print .sheet-hero .home-hero-name {
+  border-right: 1px solid var(--line);
+  border-bottom: 0;
+  padding: 0 0 56px;
+}
+.print .home-bigname span {
+  text-align: right;
+  padding: 0.04em 0.4em 0.16em;
+}
+.print .home-bigname span + span {
+  padding-right: 1.4em;
+}
+.print .sheet-hero .home-hero-intro {
+  justify-self: center;
+  align-self: center;
+}
+.print .home-chips {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.print .home-polaroid {
+  justify-self: start;
+}
+.print .home-grid-lines {
+  display: grid;
+}
+.print .sheet-footer .home-foot-body {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 0;
+}
+.print .home-reach {
+  padding-left: 48px;
+}
+/* Half a sheet is ~560px, so the big name and the chips run a size down from the web. */
+.print .home-bigname {
+  font-size: 70px;
+}
+.print .sheet-hero .home-hero-intro {
+  width: 440px;
+}
+.print .home-chips li {
+  font-size: 11.5px;
+  padding: 6px 4px;
+}
