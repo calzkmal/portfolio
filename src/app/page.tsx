@@ -4,16 +4,15 @@ import "@/components/home/home.css";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { Rail } from "@/components/home/Rail";
 import { Clock } from "@/components/home/Clock";
-import { BriefEntry, Entry, SectionHead } from "@/components/home/Entry";
+import { BriefEntry, SectionHead } from "@/components/home/Entry";
 import { Parallax } from "@/components/home/Parallax";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
-import { StickyEntries } from "@/components/home/StickyEntries";
+import { ProjectStory } from "@/components/home/ProjectStory";
 import { Statement } from "@/components/home/Statement";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { ReturnPoint } from "@/components/home/ReturnPoint";
 import { bodyFont, displayFont } from "@/components/home/fonts";
 import { profile } from "@/data/profile";
-import { ProjectArt, artFrameBackground } from "@/components/home/ProjectArt";
 import { getProject } from "@/data/projects";
 import { projectGroups } from "@/data/projectGroups";
 import { achievements } from "@/data/achievements";
@@ -115,40 +114,24 @@ export default function HomePage() {
 
           <Statement text={profile.tagline} />
 
-          {/* Projects, grouped by where they were made (data/projectGroups.ts) */}
+          {/* Projects, grouped by where they were made (data/projectGroups.ts); each one told as a story */}
           <section id="projects" className="home-groups">
             {projectGroups.map((group) => (
-              <StickyEntries
-                key={group.id}
-                heading={<SectionHead title={group.organization} subtitle={group.subtitle} />}
-                count={group.items.length}
-              >
+              <div key={group.id} className="home-group">
+                <div className="home-col">
+                  <SectionHead title={group.organization} subtitle={group.subtitle} />
+                </div>
                 {group.items.map((item) => {
                   const p = item.slug ? getProject(item.slug) : undefined;
-                  if (!p) return <BriefEntry key={item.title} {...item} />;
-                  return (
-                    <Entry
-                      key={p.slug}
-                      href={`/projects/${p.slug}`}
-                      art={
-                        <span style={{ background: artFrameBackground(p) }}>
-                          <ProjectArt project={p} />
-                        </span>
-                      }
-                      title={p.title}
-                      meta={`${p.role} · ${p.duration}`}
-                      summary={p.summary}
-                      tags={p.technologies}
-                      points={p.features.map((f) => ({ title: f.title, text: f.description }))}
-                      result={
-                        p.outcomeSummary
-                          ? { label: "As a result", text: p.outcomeSummary }
-                          : undefined
-                      }
-                    />
-                  );
+                  if (!p)
+                    return (
+                      <div key={item.title} className="home-col">
+                        <BriefEntry {...item} />
+                      </div>
+                    );
+                  return <ProjectStory key={p.slug} project={p} />;
                 })}
-              </StickyEntries>
+              </div>
             ))}
           </section>
 

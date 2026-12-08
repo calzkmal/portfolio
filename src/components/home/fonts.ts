@@ -1,5 +1,11 @@
-import { Mona_Sans, Work_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
-/** Body and display faces of the site design; apply both `.variable`s next to the `.home` class. */
-export const bodyFont = Work_Sans({ subsets: ["latin"], variable: "--home-body", display: "swap" });
-export const displayFont = Mona_Sans({ subsets: ["latin"], variable: "--home-display", display: "swap" });
+/**
+ * The site's one face: Plus Jakarta Sans. Apply both `.variable`s next to the `.home` class;
+ * `--home-display` sets all text and `--home-body` the nav and footer links, both the same family.
+ */
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--home-display", display: "swap" });
+const jakartaBody = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--home-body", display: "swap" });
+
+export const bodyFont = jakartaBody;
+export const displayFont = jakarta;

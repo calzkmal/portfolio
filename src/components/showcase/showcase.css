@@ -1,0 +1,1500 @@
+/*
+ * Showcase layout (project told as a product launch). Scoped under .sc inside the site's .home frame.
+ * White canvas, oversized headings, pinned scroll scenes, dark statements, demo and build.
+ * Scroll-staged states only apply with html.motion (set before paint when motion is allowed).
+ */
+
+.sc {
+  --sc-ink: #121317;
+  --sc-muted: #5f6368;
+  --sc-faint: #b9bcc1;
+  --sc-sea: #0f6f95;
+  --sc-sea-light: #6cc6ea;
+  --sc-warn: #ff8a7a;
+  --sc-night: #0c0e11;
+  --sc-night-2: #15181c;
+  --sc-night-line: #252a30;
+  --sc-night-ink: #e8eaed;
+  --sc-night-muted: #9aa0a6;
+  --sc-pad: clamp(16px, 3.4vw, 48px);
+  --sc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sc-spring: cubic-bezier(0.3, 1.3, 0.45, 1);
+
+  color: var(--sc-ink);
+  font-family: var(--home-display), system-ui, -apple-system, sans-serif;
+}
+
+/* This layout brings its own closing and footer, and has no header: hide the site's rail,
+   clock and dark footer. */
+.home:has(.sc) :is(.home-rail, .home-clock, .home-footer) {
+  display: none;
+}
+.home main:has(> .sc) {
+  padding-inline: 0;
+}
+.home .sc section {
+  padding-block: 0;
+}
+
+.sc-display {
+  margin: 0;
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  word-spacing: 0.08em;
+  line-height: 0.9;
+  color: var(--sc-ink);
+}
+
+@keyframes sc-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+@keyframes sc-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+/* ---------- Hero ---------- */
+/* Hero, measured off the Team USA hero (at 1440px: 150px top, 60px sides, 64px bottom). */
+.home .sc .sc-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 150px clamp(16px, 4.69vw, 60px) 64px;
+}
+.sc-hero-inner {
+  order: -1;
+  margin-bottom: auto;
+}
+.home .sc .sc-hero-text {
+  width: 572px;
+  max-width: 50%;
+  margin: 0 0 18px;
+  padding-right: 24px;
+  font-size: clamp(19px, 1.875vw, 24px);
+  font-weight: 480;
+  line-height: 1.135;
+  letter-spacing: -0.01em;
+  color: #5f666d;
+  text-wrap: balance;
+}
+.sc-hero-text mark {
+  background: none;
+  color: #000;
+}
+
+/* Outline pill with a bare play triangle, as Team USA's "Watch the film". */
+.sc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 50px;
+  padding: 0 18px;
+  border: 1px solid #8c939b;
+  border-radius: 25px;
+  background: #fff;
+  color: #000;
+  transition: color 0.4s var(--sc-ease), border-color 0.4s var(--sc-ease);
+}
+.sc-pill svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.sc-pill span {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+button.sc-pill {
+  font-family: inherit;
+  cursor: pointer;
+}
+.sc-pill:hover {
+  color: var(--sc-sea);
+  border-color: var(--sc-sea);
+}
+
+/* The picture sits top right, out of the flow, and lifts on hover. */
+.sc-hero-media {
+  all: unset;
+  position: absolute;
+  top: 150px;
+  right: clamp(16px, 4.69vw, 60px);
+  width: 670px;
+  max-width: calc(50% - clamp(16px, 4.69vw, 60px));
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+}
+.sc-hero-media-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #8c939b;
+  transition: transform 0.6s cubic-bezier(0.4, 1, 0.7, 1), box-shadow 0.6s cubic-bezier(0.4, 1, 0.7, 1);
+}
+.sc-hero-media-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0);
+  transition: background 0.3s cubic-bezier(0.4, 1, 0.7, 1);
+}
+.sc-hero-media-play svg {
+  width: 46px;
+  height: 59px;
+}
+.sc-hero-media:hover .sc-hero-media-frame,
+.sc-hero-media:focus-visible .sc-hero-media-frame {
+  transform: translateY(-4px);
+  box-shadow: -24px 18px 41px rgb(0 0 0 / 0.1), -32px 74px 74px rgb(0 0 0 / 0.09),
+    -40px 166px 99px rgb(0 0 0 / 0.05);
+}
+.sc-hero-media:hover .sc-hero-media-play {
+  background: rgb(0 0 0 / 0.3);
+}
+.sc-hero-media:focus-visible .sc-hero-media-frame {
+  outline: 2px solid var(--sc-sea);
+  outline-offset: 3px;
+}
+
+/* Headline over sub headline. `gap` is the only spacing between them. */
+.sc-hero-heading {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(12px, 1.6vw, 20px);
+  max-width: 83.333%;
+  pointer-events: none;
+}
+.home .sc .sc-hero-title {
+  margin: 0;
+  font-size: clamp(56px, 11.25vw, 144px);
+  font-weight: 480;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  color: var(--sc-ink);
+}
+.home .sc .sc-hero-sub {
+  margin: 0;
+  font-weight: 480;
+  font-size: clamp(24px, 3vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #5f666d;
+}
+.sc-hero-logo {
+  position: absolute;
+  right: clamp(16px, 4.69vw, 60px);
+  bottom: 64px;
+}
+.sc-hero-logo img {
+  display: block;
+  width: auto;
+  height: 120px;
+  border-radius: 27px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 6px 16px rgb(0 0 0 / 0.1);
+}
+html.motion .sc-hero-inner .sc-pill {
+  animation: sc-rise 1s var(--sc-ease) 0.2s both;
+}
+html.motion .sc-hero-media {
+  animation: sc-show 1s var(--sc-ease) 0.12s both;
+}
+@keyframes sc-show {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 1280px) {
+  .home .sc .sc-hero {
+    padding-top: 100px;
+  }
+  .sc-hero-media {
+    top: 100px;
+  }
+}
+html.motion .sc-rise {
+  animation: sc-rise 1s var(--sc-ease) both;
+}
+
+/* ---------- Film ---------- */
+/* Full-bleed: the YouTube frame fills the screen and letterboxes the video itself,
+   so its title, share and logo sit at the screen edges. */
+.sc-film {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+.sc-film::backdrop {
+  background: #000;
+}
+html.motion .sc-film[open] {
+  animation: sc-fade 0.35s var(--sc-ease);
+}
+.sc-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+.sc-film-close {
+  position: fixed;
+  top: max(24px, env(safe-area-inset-top, 0px));
+  right: max(24px, env(safe-area-inset-right, 0px));
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.28);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font: 500 17px/1 var(--home-body), sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sc-film-close:hover {
+  background: rgb(255 255 255 / 0.4);
+}
+.sc-film-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ---------- Statements ---------- */
+/* The statements sit on night: dim grey letters turn white, with an accent glow at the sweep's head. */
+.sc-statements {
+  background: var(--sc-night);
+}
+.sc-statements-pin {
+  display: grid;
+  place-items: center;
+  gap: 72px;
+  padding: 140px var(--sc-pad);
+}
+.sc-statement {
+  width: min(1100px, 100%);
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(30px, 4.3vw, 70px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff;
+}
+/* As --lit sweeps past a letter (--d is how far past, in letters) it goes dim grey -> accent in
+   one letter, then accent -> white over the next --head letters, so the leading few glow in the
+   accent like Team USA's statements. --lit defaults to 1: without motion every letter is white. */
+.sc-word {
+  white-space: nowrap;
+}
+.sc-statement {
+  --head: 4;
+}
+.sc-char {
+  --d: calc(var(--lit, 1) * (var(--n) + var(--head) + 1) - var(--i));
+  --a: clamp(0, var(--d), 1);
+  --w: clamp(0, calc((var(--d) - 1) / var(--head)), 1);
+  color: color-mix(
+    in srgb,
+    #fff calc(var(--w) * 100%),
+    color-mix(in srgb, var(--sc-sea-light) calc(var(--a) * 100%), #3a3f46)
+  );
+}
+.sc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html.motion .sc-statements {
+  height: calc(var(--count) * 100svh + 60svh);
+}
+html.motion .sc-statements-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-block: 0;
+}
+html.motion .sc-statement {
+  grid-area: 1 / 1;
+  will-change: opacity, transform;
+}
+
+/* ---------- Meet ---------- */
+.sc-meet {
+  position: relative;
+}
+html.motion .sc-meet {
+  height: calc(var(--count) * 70svh + 100svh);
+}
+.sc-meet-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+.sc-meet-title {
+  position: absolute;
+  top: 5svh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(64px, 12vw, 210px);
+  line-height: 0.84;
+}
+.sc-meet-title span {
+  display: block;
+}
+.sc-meet-phone {
+  --w: clamp(210px, min(21vw, 34svh), 310px);
+  position: absolute;
+  left: 50%;
+  top: 30svh;
+  margin-left: calc(var(--w) / -2);
+  transition: transform 0.9s var(--sc-spring);
+  z-index: 1;
+}
+.sc-meet-phone .sc-phone {
+  filter: drop-shadow(0 30px 40px rgb(15 40 60 / 0.22));
+}
+.sc-meet-screen {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.45s var(--sc-ease), transform 0.7s var(--sc-ease);
+}
+.sc-meet-screen[data-active] {
+  opacity: 1;
+  transform: none;
+}
+.sc-meet-list {
+  position: absolute;
+  left: var(--sc-pad);
+  bottom: 9svh;
+  width: min(320px, 26vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.sc-meet-list button {
+  all: unset;
+  cursor: pointer;
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--sc-faint);
+  transition: color 0.3s;
+}
+.sc-meet-list button:hover,
+.sc-meet-list li[data-active] button {
+  color: var(--sc-ink);
+}
+.sc-meet-list button:focus-visible {
+  outline: 1.5px solid var(--sc-sea);
+  outline-offset: 3px;
+}
+.sc-meet-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--sc-ease), opacity 0.4s;
+}
+.sc-meet-detail > * {
+  min-height: 0;
+}
+.sc-meet-detail p {
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--sc-muted);
+}
+.sc-meet-detail .sc-meet-kicker {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--sc-sea);
+}
+.sc-meet-list li[data-active] .sc-meet-detail {
+  grid-template-rows: auto;
+  opacity: 1;
+  padding: 2px 0 12px;
+}
+.sc-meet-list li[data-active] .sc-meet-detail p + p {
+  margin-top: 6px;
+}
+.sc-meet-aside {
+  position: absolute;
+  right: var(--sc-pad);
+  top: 46svh;
+  width: min(250px, 19vw);
+  display: grid;
+  gap: 16px;
+}
+.sc-meet-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e8eef1;
+}
+.sc-meet-photo img {
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.5s var(--sc-ease), transform 0.9s var(--sc-ease);
+}
+.sc-meet-photo img[data-active] {
+  opacity: 1;
+  transform: none;
+}
+.sc-meet-caption {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--sc-ink);
+  animation: sc-fade 0.5s var(--sc-ease) both;
+}
+.sc-meet-count {
+  position: absolute;
+  right: var(--sc-pad);
+  bottom: 9svh;
+  margin: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sc-muted);
+}
+
+/* ---------- Phone ---------- */
+.sc-phone {
+  --w: 300px;
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 2.07);
+}
+.sc-phone-screen {
+  position: absolute;
+  top: 1.25%;
+  left: 3.3%;
+  width: 93.4%;
+  height: 97.5%;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.13);
+  background: #111;
+}
+.sc-phone-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/images/projects/apple/seagis/app/iphone-frame.webp) center / 100% 100% no-repeat;
+}
+
+/* ---------- Demo intro ---------- */
+.sc-demo-intro {
+  --dark: 0;
+  position: relative;
+  background: color-mix(in srgb, var(--sc-night) calc(var(--dark) * 100%), #fff);
+}
+html.motion .sc-demo-intro {
+  height: 200svh;
+}
+.sc-demo-intro-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+html.motion .sc-demo-intro-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.sc-demo-intro-pin {
+  background-color: transparent;
+  opacity: 1;
+}
+.sc-demo-title {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: clamp(56px, 8.6vw, 156px);
+  line-height: 0.88;
+  color: color-mix(in srgb, #fff calc(var(--dark) * 100%), var(--sc-ink));
+}
+.sc-demo-title span {
+  display: block;
+}
+.sc-float {
+  position: absolute;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.14);
+  will-change: transform;
+}
+
+/* ---------- Demo stage ---------- */
+.sc-demo {
+  position: relative;
+  background: var(--sc-night);
+  color: var(--sc-night-ink);
+}
+html.motion .sc-demo {
+  height: calc(var(--count) * 100svh);
+}
+.sc-demo-pin {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 2fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 72px var(--sc-pad);
+}
+html.motion .sc-demo-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.sc-demo-copy {
+  display: grid;
+}
+.sc-demo-panel {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.45s var(--sc-ease), transform 0.6s var(--sc-ease);
+  pointer-events: none;
+}
+.sc-demo-panel[data-active] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.sc-demo-panel p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--sc-night-muted);
+}
+.sc-demo-head {
+  margin: 0 0 18px;
+  font-weight: 500;
+  font-size: clamp(30px, 3.3vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-wrap: balance;
+}
+.sc-demo-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: rgb(108 198 234 / 0.1);
+}
+.sc-demo-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--sc-sea-light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-demo-icon svg circle {
+  fill: var(--sc-sea-light);
+  stroke: none;
+}
+.home .sc .sc-demo-index {
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-night-muted);
+}
+.sc-demo-stage {
+  min-width: 0;
+}
+.sc-frame {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--sc-night-2);
+  border: 1px solid var(--sc-night-line);
+  box-shadow: 0 40px 80px rgb(0 0 0 / 0.35);
+}
+.sc-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sc-chips {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+}
+.sc-chips button {
+  all: unset;
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--sc-night-muted);
+  transition: background 0.3s, color 0.3s;
+}
+.sc-chips button[data-done] {
+  color: var(--sc-night-ink);
+}
+.sc-chips button[aria-pressed="true"] {
+  background: #fff;
+  color: #111;
+}
+.sc-chips button:focus-visible {
+  outline: 1.5px solid var(--sc-sea-light);
+  outline-offset: 2px;
+}
+.sc-frame-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 12px;
+  color: var(--sc-night-ink);
+  white-space: nowrap;
+}
+.sc-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sc-sea-light);
+  box-shadow: 0 0 0 0 rgb(108 198 234 / 0.6);
+}
+html.motion .sc-live-dot {
+  animation: sc-pulse 2s infinite;
+}
+@keyframes sc-pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgb(108 198 234 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(108 198 234 / 0);
+  }
+}
+.home .sc .sc-frame-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--sc-night-muted);
+}
+
+/* ---------- Pipeline visual ---------- */
+.pv-chart {
+  position: relative;
+  aspect-ratio: 1000 / 460;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(108 198 234 / 0.07), transparent 60%),
+    #0f1215;
+}
+.pv-chart > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.6s;
+}
+.pv[data-app] .pv-chart > svg {
+  opacity: 0.32;
+}
+/* With the phone up on the right, the numbers move to the left and the legend steps aside. */
+.pv[data-app] .pv-legend {
+  opacity: 0;
+}
+.pv[data-app] .pv-metrics {
+  right: auto;
+  left: 16px;
+}
+.pv-grid line {
+  stroke: rgb(255 255 255 / 0.07);
+}
+.pv-grid text,
+.pv-hour {
+  fill: #6b7178;
+  font-size: 14px;
+  font-family: var(--home-body), system-ui, sans-serif;
+}
+.pv-over rect {
+  fill: var(--sc-warn);
+  opacity: 0;
+  transition: opacity 0.6s 0.9s;
+}
+.pv[data-hourly] .pv-over rect {
+  opacity: 0.09;
+}
+.pv-limit line {
+  stroke: rgb(255 255 255 / 0.32);
+  stroke-dasharray: 6 6;
+}
+.pv[data-contract]:not([data-hourly]) .pv-limit text {
+  opacity: 0;
+}
+.pv-limit text {
+  transition: opacity 0.3s;
+  fill: var(--sc-night-muted);
+  font-size: 13px;
+  font-family: var(--home-body), system-ui, sans-serif;
+}
+.pv-dot {
+  opacity: 0.85;
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+    opacity 0.45s,
+    fill 0.4s;
+}
+.pv-dot.is-bad {
+  fill: #c9ced4;
+}
+.pv[data-contract] .pv-dot {
+  opacity: 0.55;
+}
+.pv[data-contract] .pv-dot.is-bad {
+  fill: var(--sc-warn);
+  opacity: 1;
+}
+.pv[data-hourly] .pv-dot {
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+    opacity 0.35s 0.75s,
+    fill 0.4s;
+}
+.pv[data-hourly] .pv-dot.is-bad {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.pv-rejects {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.pv[data-contract]:not([data-hourly]) .pv-rejects {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+.pv-rejects line {
+  stroke: var(--sc-warn);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.pv-rejects text {
+  fill: #ffb9ae;
+  font-size: 14px;
+  font-family: var(--home-body), system-ui, sans-serif;
+}
+.pv-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pv[data-hourly] .pv-line {
+  stroke-dashoffset: 0;
+  transition-delay: 0.45s;
+}
+.pv-regional {
+  fill: none;
+  stroke: var(--sc-sea-light);
+  stroke-width: 2;
+  stroke-dasharray: 0.008 0.008;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.pv[data-hourly] .pv-regional {
+  opacity: 0.85;
+  transition-delay: 1.2s;
+}
+.pv-points circle {
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pv-points circle.is-over {
+  fill: var(--sc-warn);
+}
+.pv[data-hourly] .pv-points circle {
+  opacity: 1;
+}
+.pv:not([data-hourly]) .pv-points circle {
+  transition-delay: 0s !important;
+}
+.pv-legend {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--sc-night-muted);
+  transition: opacity 0.3s;
+}
+.pv-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pv-key::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--key, #fff);
+}
+.pv-key.is-line::before {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+}
+.pv-key.is-regional::before {
+  width: 16px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px dashed var(--sc-sea-light);
+  background: none;
+}
+.pv-metrics {
+  position: absolute;
+  top: 12px;
+  right: 56px;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  animation: sc-fade 0.5s var(--sc-ease) both;
+}
+.pv-metrics div {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgb(22 25 29 / 0.82);
+  border: 1px solid #2a2f36;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.pv-metrics dt {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sc-night-muted);
+}
+.pv-metrics dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.pv-metrics [data-warn] dd {
+  color: var(--sc-warn);
+}
+.pv-contract {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: min(290px, 44%);
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgb(16 19 23 / 0.9);
+  border: 1px solid #2a2f36;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 13px;
+  color: var(--sc-night-ink);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.4s, transform 0.5s var(--sc-ease);
+  pointer-events: none;
+}
+.pv[data-contract]:not([data-hourly]) .pv-contract {
+  opacity: 1;
+  transform: none;
+}
+.pv-contract ul {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.pv-contract li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--sc-sea-light);
+}
+.pv-contract code,
+.pv-contract-head {
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--sc-sea-light);
+}
+.home .sc .pv-contract-head {
+  margin: 0;
+  color: var(--sc-night-muted);
+}
+.home .sc .pv-contract-foot {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid #2a2f36;
+  color: var(--sc-night-ink);
+}
+.pv-contract-foot span {
+  color: var(--sc-warn);
+}
+.pv-app {
+  position: absolute;
+  right: 7%;
+  top: 9%;
+  transform: translate3d(0, 115%, 0) rotate(4deg);
+  transition: transform 0.9s var(--sc-spring);
+}
+.pv-app .sc-phone {
+  --w: clamp(130px, 15vw, 230px);
+  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.5));
+}
+.pv[data-app] .pv-app {
+  transform: none;
+}
+.pv-scrub {
+  position: relative;
+  height: 46px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.04);
+}
+.pv-scrub-bars {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  align-items: end;
+  height: 100%;
+}
+.pv-scrub-bars span {
+  height: max(3px, calc(var(--h) * 100%));
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.18);
+}
+.pv-scrub-bars span[data-over] {
+  background: rgb(255 138 122 / 0.55);
+}
+.pv-scrub-head {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.12);
+}
+
+/* ---------- Build ---------- */
+.sc-build {
+  position: relative;
+  background: var(--sc-night);
+  color: var(--sc-night-ink);
+}
+.sc-build[data-pinned] {
+  height: calc(100vh + var(--travel));
+  height: calc(100svh + var(--travel));
+}
+.sc-build-pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(32px, 5svh, 56px);
+  padding: 96px 0 120px;
+  overflow: hidden;
+}
+.sc-build[data-pinned] .sc-build-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-block: 56px;
+}
+.sc-build-title {
+  text-align: center;
+  font-size: clamp(64px, 10vw, 184px);
+  color: #fff;
+}
+.sc-build-row {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0 var(--sc-pad);
+  list-style: none;
+  will-change: transform;
+}
+.sc-build:not([data-pinned]) .sc-build-row {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--sc-pad);
+  scrollbar-width: none;
+}
+.sc-build:not([data-pinned]) .sc-build-row::-webkit-scrollbar {
+  display: none;
+}
+.sc-card {
+  --kind: var(--sc-sea-light);
+  flex: 0 0 clamp(270px, 25vw, 370px);
+  display: flex;
+  flex-direction: column;
+  min-height: min(470px, 58svh);
+  padding: 12px 12px 16px;
+  border-radius: 22px;
+  background: var(--sc-night-2);
+  border: 1px solid var(--sc-night-line);
+  scroll-snap-align: start;
+}
+.sc-card[data-kind="problem"] {
+  --kind: #ff9f87;
+}
+.sc-card[data-kind="statement"] {
+  --kind: #ffd28a;
+}
+.sc-card[data-kind="stack"] {
+  --kind: #b9a9ff;
+}
+.sc-card-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  background:
+    radial-gradient(70% 70% at 50% 40%, color-mix(in srgb, var(--kind) 14%, transparent), transparent 70%),
+    #111418;
+}
+.sc-card-art svg {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: var(--kind);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home .sc .sc-card-kicker {
+  margin: 18px 6px 6px;
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--kind);
+}
+.sc-card h3 {
+  margin: 0 6px 10px;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.home .sc .sc-card-text {
+  margin: 0 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sc-night-muted);
+}
+.sc-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 6px 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-card-chips li {
+  padding: 6px 11px;
+  border: 1px solid #2f343b;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--sc-night-ink);
+}
+.home .sc .sc-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: auto 6px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--sc-night-line);
+  font-size: 13px;
+  color: var(--sc-night-muted);
+}
+.sc-card-foot svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+/* ---------- Closing ---------- */
+/* Team USA's last screen: one line at 54px, swept in, and a filled pill under it. */
+.sc-closing {
+  background: var(--sc-night);
+}
+.sc-closing-pin {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 40px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 140px var(--sc-pad);
+}
+html.motion .sc-closing {
+  height: 220svh;
+}
+html.motion .sc-closing-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-block: 0;
+}
+.home .sc .sc-closing-line {
+  width: min(770px, 100%);
+  font-size: clamp(32px, 3.75vw, 54px);
+  font-weight: 480;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.sc-closing-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 25px;
+  background: var(--sc-sea);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s var(--sc-ease);
+}
+.sc-closing-cta:hover {
+  background: #0b5a7a;
+}
+html.motion .sc-closing-cta {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* ---------- Footer ---------- */
+/* Team USA's white footer: 60px padding, four 318px columns, 15px links, a small bottom row. */
+.sc-footer {
+  display: grid;
+  gap: 60px;
+  padding: 60px clamp(16px, 4.69vw, 60px);
+  background: #fff;
+  color: var(--sc-ink);
+}
+.sc-footer-primary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.sc-footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sc-footer-title,
+.sc-footer-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.sc-footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-footer li {
+  line-height: 24px;
+}
+.sc-footer a {
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.25;
+  color: var(--sc-ink);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.sc-footer a:hover {
+  color: var(--sc-sea);
+}
+/* Always in the last column, however many link columns come before it. */
+.sc-footer-logos {
+  grid-column: -2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.sc-footer-logos img {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.sc-footer-secondary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.sc-footer-sign {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
+.sc-footer-name {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.sc-footer-sign p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--sc-muted);
+}
+.sc-footer-secondary ul {
+  flex-direction: row;
+  gap: 24px;
+}
+.sc-footer-secondary a {
+  font-weight: 500;
+}
+
+/* ---------- Narrow screens ---------- */
+/* Hero stacks at Team USA's 900px break. */
+@media (max-width: 900px) {
+  .home .sc .sc-hero {
+    justify-content: flex-start;
+    padding-bottom: 48px;
+  }
+  .sc-hero-inner {
+    order: 0;
+    margin-bottom: 0;
+  }
+  .home .sc .sc-hero-text {
+    max-width: 75%;
+    width: auto;
+    margin-top: 48px;
+  }
+  .sc-hero-media {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 16px 0 40px;
+  }
+  .sc-hero-heading {
+    max-width: 100%;
+  }
+  .home .sc .sc-hero-sub {
+    font-size: clamp(20px, 6vw, 30px);
+  }
+  .sc-hero-logo {
+    position: static;
+    margin: 32px auto 0;
+  }
+  .sc-hero-logo img {
+    height: 80px;
+    border-radius: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .sc-footer-primary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+  .sc-footer-logos {
+    grid-column: auto;
+    justify-content: flex-start;
+  }
+  .sc-footer-secondary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 480px) {
+  .home .sc .sc-hero-text {
+    max-width: 100%;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .sc-meet-title {
+    top: 4svh;
+    font-size: clamp(56px, 19vw, 120px);
+  }
+  .sc-meet-phone {
+    --w: min(48vw, 27svh, 230px);
+    top: 24svh;
+  }
+  .sc-meet-aside,
+  .sc-meet-count {
+    display: none;
+  }
+  .sc-meet-list {
+    left: 12px;
+    right: 12px;
+    bottom: 96px;
+    width: auto;
+    z-index: 2;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.1);
+  }
+  .sc-meet-list li:not([data-active]) {
+    display: none;
+  }
+  .sc-meet-list li[data-active] .sc-meet-detail {
+    padding-bottom: 0;
+  }
+
+  .sc-float {
+    width: 26vw !important;
+  }
+
+  .sc-demo-pin {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 18px;
+    padding: 56px 12px 96px;
+  }
+  .sc-demo-head {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  .sc-demo-icon {
+    display: none;
+  }
+  .sc-demo-panel p {
+    font-size: 14px;
+  }
+  .sc-frame {
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .sc-frame-tag {
+    display: none;
+  }
+  .sc-chips button {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .pv-chart {
+    aspect-ratio: 1000 / 620;
+  }
+  .pv-legend {
+    display: none;
+  }
+  .pv-metrics {
+    top: 8px;
+    right: 8px;
+    gap: 4px;
+  }
+  .pv-metrics div {
+    padding: 5px 8px;
+  }
+  .pv-metrics dd {
+    font-size: 15px;
+  }
+  .pv-contract {
+    left: 8px;
+    bottom: 8px;
+    width: 64%;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  .pv-contract ul {
+    margin: 4px 0;
+    gap: 2px;
+  }
+  .pv-contract code,
+  .pv-contract-head {
+    font-size: 10.5px;
+  }
+  .pv-app .sc-phone {
+    --w: 120px;
+  }
+
+  .sc-card {
+    flex-basis: 78vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

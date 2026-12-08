@@ -46,6 +46,37 @@ export interface ProjectImage {
   fit?: "cover" | "contain";
 }
 
+/**
+ * The six chapters every project's story is told in, in this order:
+ * created → thinking → impact → voices → together → achievements.
+ */
+export type StoryChapterKey =
+  | "created"
+  | "thinking"
+  | "impact"
+  | "voices"
+  | "together"
+  | "achievements";
+
+/** Write `EMPTY` as the statement until you have something true to say; it shows as a placeholder. */
+export const EMPTY = "[EMPTY]";
+
+export interface StoryChapter {
+  /**
+   * One first-person line in the voice of the home statement
+   * ("I turn complex ideas into practical solutions…"). Shown large, word by word.
+   */
+  statement: string;
+  /** Paragraphs that back the statement up. */
+  body?: string[];
+  /** Big numbers shown under the body. */
+  stats?: { value: string; label: string }[];
+  /** For "What others say": what someone said, and who they are. */
+  quotes?: { text: string; from: string }[];
+}
+
+export type ProjectStory = Record<StoryChapterKey, StoryChapter>;
+
 export interface Project {
   slug: string;
   title: string;
@@ -71,15 +102,105 @@ export interface Project {
   duration: string;
   /** Optional; hidden when left out. */
   team?: string;
-  problem: string[];
-  objectives: string[];
-  solution: string[];
+  /** The case study, told as a story in six chapters. */
+  story: ProjectStory;
+  /** What was built, piece by piece; shown under "Things I created". */
   features: { title: string; description: string }[];
-  contributions: string[];
-  outcomes: { value: string; label: string }[];
+  /** One line for the home page and the print layout ("As a result: …"). */
   outcomeSummary?: string;
   github?: string;
   demo?: string;
+  /**
+   * Optional product-launch layout for the case study (hero, product screens, a scroll-driven
+   * demo, the build). When set, /projects/<slug> renders the showcase instead of the six chapters.
+   */
+  showcase?: ProjectShowcase;
+}
+
+export interface ShowcaseImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** CSS object-position when the image is cropped. */
+  position?: string;
+}
+
+/** One app screen in "Meet …": the phone shows `screen`, the side card shows `aside`. */
+export interface ShowcaseScreen {
+  name: string;
+  /** Short line under the name when it is the active one. */
+  kicker: string;
+  text: string;
+  screen: ShowcaseImage;
+  aside: ShowcaseImage & { caption: string };
+}
+
+export interface ShowcaseDemoStep {
+  /** Short label for the step chip in the demo frame. */
+  chip: string;
+  title: string;
+  text: string;
+}
+
+export type ShowcaseBuildKind = "problem" | "statement" | "work" | "stack";
+
+export interface ShowcaseBuildCard {
+  kind: ShowcaseBuildKind;
+  title: string;
+  text?: string;
+  /** For "stack": the tools, shown as chips. */
+  items?: string[];
+  /** Small label at the foot of the card. */
+  footer: string;
+}
+
+export interface ShowcaseFilm {
+  /** The YouTube video id, e.g. "Tr0WG2wFm1Y" from https://youtu.be/Tr0WG2wFm1Y. */
+  youtubeId: string;
+  title: string;
+  /** Button label, e.g. "See it work". */
+  label: string;
+}
+
+export interface ProjectShowcase {
+  hero: {
+    /** The big title, e.g. "Seagis". */
+    headline: string;
+    /** Smaller line under the headline, e.g. where it was made. Leave out to hide it. */
+    subheadline?: string;
+    lead: string;
+    media: ShowcaseImage;
+    icon?: ShowcaseImage;
+    badge: string;
+    /** Film played by the hero button. Without it, the button scrolls to the demo. */
+    film?: ShowcaseFilm;
+  };
+  /** Large statements lit word by word after the hero. Wrap a word in *stars* to colour it. */
+  statements: string[];
+  meet: { title: string; screens: ShowcaseScreen[] };
+  demo: {
+    /** Lines of the big intro title. */
+    title: string[];
+    intro: string;
+    /** Photos that float around the intro title. */
+    scatter: ShowcaseImage[];
+    /** Which interactive visual renders the demo frame. */
+    visual: "seagis-pipeline";
+    steps: ShowcaseDemoStep[];
+    /** Disclaimer under the frame. */
+    note: string;
+    /** Screen shown in the frame on the last step. */
+    appScreen?: ShowcaseImage;
+  };
+  build: { title: string; cards: ShowcaseBuildCard[] };
+  /** Last dark screen before the footer: one line that sweeps in, and a button under it. */
+  closing: {
+    statement: string;
+    cta: { label: string; href: string };
+  };
+  /** Small print in the footer's bottom row. */
+  footnote?: string;
 }
 
 export type AchievementCategory =

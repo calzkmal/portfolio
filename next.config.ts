@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Lets a second dev server build into its own folder (NEXT_DIST_DIR=.next-preview) so
+  // two servers in this folder do not overwrite each other's .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   // These pages live on the home page now; old links land on the matching section.
   async redirects() {
