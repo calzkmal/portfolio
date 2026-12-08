@@ -13,7 +13,7 @@
 }
 .case-back {
   justify-self: start;
-  font-size: 13px;
+  font-size: var(--fs-body);
   color: var(--muted);
   margin-bottom: 40px;
   transition: color 0.3s;
@@ -23,7 +23,7 @@
 }
 .case-kicker {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-body);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
@@ -31,14 +31,14 @@
   margin: 0;
   font-family: var(--home-display), system-ui, sans-serif;
   font-weight: 300;
-  font-size: clamp(52px, 9vw, 112px);
+  font-size: var(--fs-name);
   line-height: 1;
   letter-spacing: -0.025em;
   padding-block: 0.04em 0.16em; /* room for descenders under the reveal's clip */
 }
 .case-subtitle {
   margin: 0;
-  font-size: 15.5px;
+  font-size: var(--fs-title);
   color: var(--ink);
   max-width: 40ch;
 }
@@ -46,13 +46,13 @@
   margin: 18px 0 0;
   max-width: 58ch;
   color: var(--muted);
-  font-size: 15.5px;
+  font-size: var(--fs-point);
 }
 .case-links {
   display: flex;
   gap: 24px;
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -95,18 +95,15 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   margin: 72px 0 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 .case-facts div {
   padding: 18px 16px 18px 0;
 }
 .case-facts div + div {
   padding-left: 16px;
-  border-left: 1px solid var(--line);
 }
 .case-facts dt {
-  font-size: 12px;
+  font-size: var(--fs-body);
   color: var(--faint);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -142,7 +139,7 @@
 }
 .case-gallery figcaption {
   margin-top: 10px;
-  font-size: 13px;
+  font-size: var(--fs-body);
   color: var(--faint);
 }
 
@@ -152,7 +149,6 @@
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 24px 64px;
   padding-block: 56px;
-  border-top: 1px solid var(--line);
 }
 .case-chapter:first-of-type {
   margin-top: 72px;
@@ -166,19 +162,11 @@
   letter-spacing: -0.01em;
   align-self: start;
 }
-.case-chapter h2 em {
-  display: block;
-  font-style: normal;
-  font-family: var(--home-body), system-ui, sans-serif;
-  font-size: 13px;
-  color: var(--accent);
-  margin-bottom: 10px;
-  font-variant-numeric: tabular-nums;
-}
 .case-chapter-body {
   display: grid;
   gap: 16px;
   color: var(--muted);
+  font-size: var(--fs-point);
 }
 .case-chapter-body p {
   margin: 0;
@@ -221,8 +209,52 @@
 }
 .case-outcomes dt {
   margin-top: 8px;
-  font-size: 13px;
+  font-size: var(--fs-body);
   color: var(--muted);
+}
+
+/* ---------- Case study: story chapters ---------- */
+.case-story h2 {
+  font-size: var(--fs-point);
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.case-story-main {
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+}
+/* Same voice as the home statement, sized for a chapter. */
+.story-statement {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.story-statement.is-empty {
+  color: var(--faint);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--fs-body);
+  letter-spacing: 0;
+}
+.case-quote {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--accent);
+}
+.case-quote blockquote {
+  margin: 0;
+  color: var(--ink);
+}
+.case-quote figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-body);
 }
 
 /* ---------- Case study: end ---------- */
@@ -238,10 +270,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
-}
-.works-list li {
-  border-bottom: 1px solid var(--line);
 }
 .works-list a {
   display: grid;
@@ -277,7 +305,7 @@
   letter-spacing: -0.01em;
 }
 .works-copy .meta {
-  font-size: 13px;
+  font-size: var(--fs-body);
   color: var(--accent);
 }
 .works-copy .sum {
@@ -308,7 +336,7 @@
   margin: 0;
   font-family: var(--home-display), system-ui, sans-serif;
   font-weight: 300;
-  font-size: clamp(44px, 7vw, 68px);
+  font-size: var(--fs-head);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -337,10 +365,6 @@
   }
   .case-facts div:nth-child(odd) {
     padding-left: 0;
-    border-left: 0;
-  }
-  .case-facts div:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
   }
   .home .works-index {
     padding-top: 110px;

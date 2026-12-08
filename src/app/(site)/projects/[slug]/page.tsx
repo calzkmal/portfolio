@@ -6,6 +6,9 @@ import { siteConfig } from "@/data/site";
 import { Parallax } from "@/components/home/Parallax";
 import { ProjectArt, artFrameBackground } from "@/components/home/ProjectArt";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
+import { StoryStatement } from "@/components/home/Statement";
+import { isEmptyChapter, storyChapters } from "@/data/story";
+import type { StoryChapter } from "@/types";
 import { BackLink } from "@/components/page/BackLink";
 
 interface PageProps {
@@ -32,29 +35,49 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-/** One numbered chapter of the case study: label on the left, content on the right. */
-function Chapter({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+/**
+ * One chapter of the project's story: its label on the left, then a first-person
+ * statement that lights word by word, and the evidence under it.
+ */
+function StoryChapterView({
+  label,
+  chapter,
+  children,
+}: {
+  label: string;
+  chapter: StoryChapter;
+  children?: React.ReactNode;
+}) {
+  const blank = isEmptyChapter(chapter);
   return (
-    <section className="case-chapter">
-      <h2 data-reveal>
-        <em>{String(n).padStart(2, "0")}</em> {title}
-      </h2>
-      <div className="case-chapter-body" data-reveal data-reveal-delay="0.08">
-        {children}
+    <section className={blank ? "case-chapter case-story is-empty" : "case-chapter case-story"}>
+      <h2 data-reveal>{label}</h2>
+      <div className="case-story-main">
+        <StoryStatement text={chapter.statement} empty={blank} />
+        {!blank && (
+          <div className="case-chapter-body" data-reveal data-reveal-delay="0.08">
+            {chapter.body?.map((p) => <p key={p}>{p}</p>)}
+            {children}
+            {chapter.stats && chapter.stats.length > 0 && (
+              <dl className="case-outcomes">
+                {chapter.stats.map((o) => (
+                  <div key={o.label}>
+                    <dd>{o.value}</dd>
+                    <dt>{o.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {chapter.quotes?.map((q) => (
+              <figure key={q.text} className="case-quote">
+                <blockquote>{q.text}</blockquote>
+                <figcaption>{q.from}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
     </section>
-  );
-}
-
-function Points({ items }: { items: string[] }) {
-  return (
-    <ol className="home-points case-points">
-      {items.map((item, i) => (
-        <li key={item}>
-          <em>#{i + 1}</em> {item}
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -70,58 +93,6 @@ export default async function ProjectPage({ params }: PageProps) {
     { label: "Year", value: project.year },
     project.team ? { label: "Team", value: project.team } : null,
   ].filter((f) => f !== null);
-
-  // Chapters appear only when they have content; numbering follows what is shown.
-  const chapters: { title: string; body: React.ReactNode }[] = [];
-  if (project.problem.length)
-    chapters.push({ title: "The problem", body: project.problem.map((p) => <p key={p}>{p}</p>) });
-  if (project.objectives.length)
-    chapters.push({ title: "What it set out to do", body: <Points items={project.objectives} /> });
-  if (project.solution.length)
-    chapters.push({ title: "How it works", body: project.solution.map((p) => <p key={p}>{p}</p>) });
-  if (project.features.length)
-    chapters.push({
-      title: "Key parts",
-      body: (
-        <dl className="case-features">
-          {project.features.map((f) => (
-            <div key={f.title}>
-              <dt>{f.title}</dt>
-              <dd>{f.description}</dd>
-            </div>
-          ))}
-        </dl>
-      ),
-    });
-  if (project.contributions.length)
-    chapters.push({
-      title: "My part",
-      body: (
-        <>
-          <p className="case-role">{project.role}</p>
-          <Points items={project.contributions} />
-        </>
-      ),
-    });
-  if (project.outcomes.length || project.outcomeSummary)
-    chapters.push({
-      title: "Outcome",
-      body: (
-        <>
-          {project.outcomes.length > 0 && (
-            <dl className="case-outcomes">
-              {project.outcomes.map((o) => (
-                <div key={o.label}>
-                  <dd>{o.value}</dd>
-                  <dt>{o.label}</dt>
-                </div>
-              ))}
-            </dl>
-          )}
-          {project.outcomeSummary && <p>{project.outcomeSummary}</p>}
-        </>
-      ),
-    });
 
   return (
     <article className="case">
@@ -199,10 +170,19 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         )}
 
-        {chapters.map((c, i) => (
-          <Chapter key={c.title} n={i + 1} title={c.title}>
-            {c.body}
-          </Chapter>
+        {storyChapters.map(({ key, label }) => (
+          <StoryChapterView key={key} label={label} chapter={project.story[key]}>
+            {key === "created" && project.features.length > 0 && (
+              <dl className="case-features">
+                {project.features.map((f) => (
+                  <div key={f.title}>
+                    <dt>{f.title}</dt>
+                    <dd>{f.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </StoryChapterView>
         ))}
       </div>
 

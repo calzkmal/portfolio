@@ -17,13 +17,20 @@
   --night-muted: #8f8a84;
   --rail: 168px;
   --col: 780px;
-  --ledger: 880px;
 
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--home-body), system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+  /* Fonts as on anri.framer.website: Mona Sans for all text, Work Sans for the nav and footer links. */
+  font-family: var(--home-display), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type scale matched to anri.framer.website: nothing under 16px; 18 for story text, 20 for subtitles. */
+  --fs-body: 16px;
+  --fs-point: 18px;
+  --fs-title: 20px;
+  --fs-head: clamp(36px, 2.9vw + 18px, 60px);
+  --fs-name: clamp(44px, 4.8vw + 31px, 100px);
+
+  font-size: var(--fs-body);
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -50,6 +57,12 @@ html.lenis {
   color: var(--paper);
 }
 
+/* ---------- Work Sans spots ---------- */
+.home-rail nav a,
+.home-socials {
+  font-family: var(--home-body), system-ui, sans-serif;
+}
+
 /* ---------- Rail ---------- */
 .home-rail {
   position: fixed;
@@ -68,33 +81,29 @@ html.lenis {
   pointer-events: auto;
 }
 .home-rail nav a {
-  font-size: 14px;
+  --nav-size: var(--fs-body);
+  font-size: var(--nav-size);
   display: flex;
   align-items: center;
-  gap: 8px;
   color: var(--muted);
-  transition: color 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.home-rail nav a::before {
-  content: "";
-  width: 0;
-  height: 1px;
-  background: var(--ink);
-  transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    color 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    font-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .home-rail nav a:hover,
 .home-rail nav a[aria-current="true"] {
   color: var(--ink);
 }
-.home-rail nav a[aria-current="true"]::before {
-  width: 14px;
+/* The section being read: its link goes dark and 2px larger. */
+.home-rail nav a[aria-current="true"] {
+  font-size: calc(var(--nav-size) + 2px);
 }
 
 .home-clock {
   position: fixed;
   top: calc(22px + env(safe-area-inset-top, 0px));
   right: max(28px, env(safe-area-inset-right, 0px));
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.45;
   z-index: 5;
   font-variant-numeric: tabular-nums;
@@ -118,9 +127,6 @@ html.lenis {
 .home-rail[data-on-dark] nav a:hover,
 .home-rail[data-on-dark] nav a[aria-current="true"] {
   color: var(--night-ink);
-}
-.home-rail[data-on-dark] nav a::before {
-  background: var(--night-ink);
 }
 .home:has(.home-rail[data-on-dark]) .home-clock {
   color: var(--night-ink);
@@ -146,7 +152,7 @@ html.lenis {
 }
 
 /* ---------- Hero ---------- */
-/* Two halves split by a hairline: the name sits bottom-right of the left half, the intro centred in the right. */
+/* Two halves: the name sits bottom-right of the left half, the intro centred in the right. */
 .home .home-hero {
   position: relative;
   display: grid;
@@ -156,10 +162,8 @@ html.lenis {
   padding: 0;
   margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)))
     calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  border-bottom: 1px solid var(--line);
 }
 .home-hero-name {
-  border-right: 1px solid var(--line);
   display: flex;
   align-items: flex-end;
   padding-bottom: 48px;
@@ -169,7 +173,7 @@ html.lenis {
   width: 100%;
   margin: 0;
   font-family: var(--home-display), system-ui, sans-serif;
-  font-size: clamp(44px, 6.4vw, 140px);
+  font-size: var(--fs-name);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -221,15 +225,15 @@ html.lenis {
   transform: scale(1.5) translateX(-7%);
 }
 .home-bio {
-  font-size: 15.5px;
+  font-size: var(--fs-body);
   color: var(--muted);
   max-width: 46ch;
   margin: 0;
 }
-/* Focus areas: an even grid of equal-width pills, three across (two on phones). */
+/* Focus areas: pills that wrap to the width of the intro. */
 .home-chips {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -238,24 +242,24 @@ html.lenis {
 .home-chips li {
   text-align: center;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--fs-body);
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 8px;
+  padding: 6px 14px;
 }
 /* ---------- Section heads ---------- */
 .home-head {
   display: grid;
   gap: 6px;
   margin: 0 auto 72px;
-  max-width: 360px;
   text-align: center;
+  text-wrap: balance;
 }
 .home-head h2 {
   font-family: var(--home-display), system-ui, sans-serif;
   font-weight: 300;
-  font-size: clamp(44px, 7vw, 68px);
+  font-size: var(--fs-head);
   line-height: 1;
   letter-spacing: -0.02em;
   margin: 0;
@@ -264,10 +268,9 @@ html.lenis {
 }
 .home-head p {
   margin: 0;
-  font-size: 13px;
-  color: var(--faint);
+  font-size: var(--fs-body);
+  color: var(--muted);
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
 }
 
 /* ---------- Project entries ---------- */
@@ -277,9 +280,6 @@ html.lenis {
   gap: 48px 64px;
   padding-block: 56px;
 }
-.home-job + .home-job {
-  border-top: 1px solid var(--line);
-}
 .home-job-side {
   display: grid;
   gap: 14px;
@@ -288,11 +288,11 @@ html.lenis {
 .home-job h3 {
   margin: 0;
   font-weight: 400;
-  font-size: 15.5px;
+  font-size: var(--fs-title);
   line-height: 1.4;
 }
 .home-meta {
-  font-size: 13px;
+  font-size: var(--fs-body);
   color: var(--faint);
   margin: -8px 0 0;
   font-variant-numeric: tabular-nums;
@@ -308,7 +308,7 @@ html.lenis {
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 12.5px;
+  font-size: var(--fs-body);
   color: var(--faint);
 }
 .home-points {
@@ -332,6 +332,11 @@ html.lenis {
   color: var(--accent);
   margin-right: 2px;
 }
+.home-points .home-point-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: var(--fs-body);
+}
 .home-points .home-result {
   color: var(--accent);
 }
@@ -340,7 +345,7 @@ html.lenis {
 }
 
 /* ---------- Project groups ---------- */
-.home-groups .home-ledger + .home-ledger {
+.home-group + .home-group {
   margin-top: clamp(96px, 12vw, 176px);
 }
 .home-job-brief {
@@ -397,15 +402,13 @@ html.lenis {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 .home-rows li {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr) minmax(0, 0.8fr);
   gap: 16px;
   padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: var(--fs-point);
 }
 .home-rows .y {
   color: var(--accent);
@@ -473,7 +476,7 @@ html.lenis {
 .home-socials {
   display: grid;
   gap: 10px;
-  font-size: 17px;
+  font-size: var(--fs-title);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -519,13 +522,10 @@ html.lenis {
     flex-direction: row;
     gap: 18px;
   }
-  .home-rail nav a::before {
-    display: none;
-  }
   .home-clock {
     top: calc(14px + env(safe-area-inset-top, 0px));
     right: max(16px, env(safe-area-inset-right, 0px));
-    font-size: 12px;
+    font-size: 14px;
   }
   .home .home-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -533,8 +533,6 @@ html.lenis {
   }
   /* Narrow: name first (left-aligned, second line indented), then portrait and intro. */
   .home-hero-name {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
     padding: 120px 0 28px;
   }
   /* Narrow: the big name goes left-aligned with the second line indented (hero and footer). */
@@ -547,9 +545,6 @@ html.lenis {
   }
   .home-bigname span + span {
     padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + 0.6em);
-  }
-  .home-chips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .home-polaroid {
     width: min(280px, 100%);
@@ -589,7 +584,7 @@ html.lenis {
     scrollbar-width: none;
   }
   .home-rail nav a {
-    font-size: 13px;
+    --nav-size: 14px;
     white-space: nowrap;
   }
   .home-head {
@@ -616,7 +611,6 @@ html.lenis {
 /* ---------- Statement ---------- */
 .home .home-statement {
   padding: 0;
-  border-bottom: 1px solid var(--line);
 }
 .home-statement-frame {
   display: grid;
@@ -646,60 +640,13 @@ html.lenis {
   user-select: none;
   pointer-events: none;
 }
-.home-statement[data-lighting] .home-statement-word {
+[data-lighting] .home-statement-word {
   color: var(--faint);
   transform: translateY(calc((1 - var(--word-progress, 0)) * 0.14em));
 }
-.home-statement[data-lighting] .home-statement-ink {
+[data-lighting] .home-statement-ink {
   display: block;
   opacity: var(--word-progress, 0);
-}
-
-/* ---------- Sticky sections ---------- */
-.home-ledger-counter {
-  display: none;
-  margin: 16px 0 0;
-  color: var(--muted);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.home-ledger-counter span {
-  color: var(--accent);
-}
-
-@media (min-width: 1081px) {
-  .home-ledger {
-    max-width: min(var(--ledger), 100% - 2 * var(--rail));
-  }
-  .home-ledger {
-    display: grid;
-    grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
-    gap: clamp(24px, 4vw, 64px);
-  }
-  .home-ledger-heading {
-    align-self: start;
-    container-type: inline-size;
-  }
-  .home-ledger-heading .home-head {
-    margin: 0;
-    max-width: none;
-    text-align: left;
-  }
-  .home-ledger-heading h2 {
-    /* Long names ("Nutritionals") shrink to fit the heading column. */
-    font-size: min(clamp(36px, 4vw, 68px), 19cqi);
-    letter-spacing: -0.045em;
-  }
-  .home-ledger .home-job:first-child {
-    padding-top: 0;
-  }
-  .home-ledger .home-job:last-child {
-    padding-bottom: 0;
-  }
-  .home-ledger .home-job {
-    column-gap: clamp(24px, 3vw, 48px);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -724,15 +671,7 @@ html.lenis {
     padding-block: 24px;
   }
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 1081px) {
-  .home-ledger-heading {
-    position: sticky;
-    top: 96px;
-  }
-  .home-ledger[data-counting] .home-ledger-counter {
-    display: block;
-  }
-}
+
 @media (max-width: 720px) {
   .home-hero-intro {
     padding-bottom: 36px;
@@ -759,15 +698,250 @@ html.lenis {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-statement[data-lighting] .home-statement-word {
+  [data-lighting] .home-statement-word {
     color: var(--ink);
     transform: none;
   }
-  .home-statement[data-lighting] .home-statement-ink {
+  [data-lighting] .home-statement-ink {
     display: none;
   }
   .home-job-side:has(a:is(:hover, :focus-visible)) .home-job-art :is(svg, .project-photo),
   .home-job-link:is(:hover, :focus-visible) span {
     transform: none;
+  }
+}
+
+/* ---------- Project stories (StoryScroller.tsx) ---------- */
+/*
+ * Each project: its title on top, then a row of story cards. Wide screens pin the project
+ * and slide the row sideways with the scroll ([data-pinned], set by the script); phones and
+ * reduced motion get the same row as a native swipe with snap points.
+ */
+.home .story {
+  --story-left: max(16px, env(safe-area-inset-left, 0px));
+  --story-right: max(16px, 6vw);
+  --card-w: clamp(260px, 78vw, 440px);
+  position: relative;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)))
+    calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+}
+.home-group .home-head {
+  margin-bottom: 8px;
+}
+.story-pin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(24px, 4vh, 44px);
+  padding-block: 64px 24px;
+}
+.story-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: var(--story-left) var(--story-right);
+}
+.story-title {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.story-meta {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.story-title h3 {
+  margin: 0;
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: var(--fs-head);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  padding-block: 0.04em 0.12em;
+}
+.story-title h3 a {
+  transition: color 0.3s;
+}
+.story-title h3 a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.story-sub {
+  margin: 0;
+  font-size: var(--fs-title);
+  color: var(--muted);
+}
+
+.story-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--story-left);
+  scrollbar-width: none;
+}
+.story-viewport::-webkit-scrollbar {
+  display: none;
+}
+.story-track {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--story-right) 0 var(--story-left);
+  list-style: none;
+}
+.story-card {
+  flex: none;
+  width: var(--card-w);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  scroll-snap-align: start;
+}
+.story-panel {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.story-card-cover .story-panel > span,
+.story-card-cover .story-panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.story-card-cover:has(a:is(:hover, :focus-visible)) .story-panel :is(svg, .project-photo) {
+  transform: scale(1.04);
+}
+.story-panel-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(20px, 2.2vw, 32px);
+}
+/* The chapter's statement, in the voice and type of the home statement. */
+.story-line {
+  margin: 0;
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.story-stat {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  color: var(--muted);
+}
+.story-stat b {
+  font-family: var(--home-display), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.story-caption {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: var(--fs-point);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.story-caption b {
+  font-weight: 400;
+  color: var(--ink);
+}
+.story-card-cover .story-caption {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.story-card-cover .story-caption {
+  font-size: var(--fs-body);
+}
+.story-card-cover .story-caption b {
+  display: block;
+  font-size: var(--fs-point);
+}
+.story-panel-link {
+  background: var(--night);
+}
+.story-panel-link .story-line {
+  color: var(--night-ink);
+}
+.story-panel-link .story-line span {
+  display: inline-block;
+  transition: transform 250ms;
+}
+.story-panel-link:is(:hover, :focus-visible) .story-line span {
+  transform: translate(3px, -3px);
+}
+.story-outcome {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--night-muted);
+}
+.story-tags {
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+  color: var(--faint);
+}
+
+@media (min-width: 721px) {
+  .home .story {
+    /* Cards shrink on short screens so the title and the whole row fit one screen. */
+    --card-w: max(220px, min(clamp(260px, 32vw, 540px), (100vh - 420px) * 4 / 3));
+  }
+  .story[data-pinned] .story-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-block: 88px 40px;
+    overflow: hidden;
+  }
+  .story[data-pinned] .story-viewport {
+    overflow: clip;
+    scroll-snap-type: none;
+  }
+  .story[data-pinned] .story-track {
+    will-change: transform;
+  }
+  .story[data-pinned] .story-card {
+    opacity: calc(0.2 + 0.8 * var(--card-in, 1));
+    transform: translate3d(0, calc((1 - var(--card-in, 1)) * 28px), 0);
+  }
+}
+@media (min-width: 1081px) {
+  .home .story {
+    --story-left: var(--rail);
+  }
+  /* Cards fade out as they slide under the fixed rail. */
+  .story[data-pinned] .story-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent calc(var(--rail) - 56px), #000 calc(var(--rail) - 8px));
+    mask-image: linear-gradient(to right, transparent calc(var(--rail) - 56px), #000 calc(var(--rail) - 8px));
+  }
+}
+@media (max-width: 720px) {
+  .home .story + .story,
+  .home .home-group > .home-col + .story {
+    margin-top: 40px;
+  }
+  .story-pin {
+    padding-block: 32px 0;
   }
 }

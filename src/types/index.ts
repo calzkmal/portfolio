@@ -46,6 +46,37 @@ export interface ProjectImage {
   fit?: "cover" | "contain";
 }
 
+/**
+ * The six chapters every project's story is told in, in this order:
+ * created → thinking → impact → voices → together → achievements.
+ */
+export type StoryChapterKey =
+  | "created"
+  | "thinking"
+  | "impact"
+  | "voices"
+  | "together"
+  | "achievements";
+
+/** Write `EMPTY` as the statement until you have something true to say; it shows as a placeholder. */
+export const EMPTY = "[EMPTY]";
+
+export interface StoryChapter {
+  /**
+   * One first-person line in the voice of the home statement
+   * ("I turn complex ideas into practical solutions…"). Shown large, word by word.
+   */
+  statement: string;
+  /** Paragraphs that back the statement up. */
+  body?: string[];
+  /** Big numbers shown under the body. */
+  stats?: { value: string; label: string }[];
+  /** For "What others say": what someone said, and who they are. */
+  quotes?: { text: string; from: string }[];
+}
+
+export type ProjectStory = Record<StoryChapterKey, StoryChapter>;
+
 export interface Project {
   slug: string;
   title: string;
@@ -71,12 +102,11 @@ export interface Project {
   duration: string;
   /** Optional; hidden when left out. */
   team?: string;
-  problem: string[];
-  objectives: string[];
-  solution: string[];
+  /** The case study, told as a story in six chapters. */
+  story: ProjectStory;
+  /** What was built, piece by piece; shown under "Things I created". */
   features: { title: string; description: string }[];
-  contributions: string[];
-  outcomes: { value: string; label: string }[];
+  /** One line for the home page and the print layout ("As a result: …"). */
   outcomeSummary?: string;
   github?: string;
   demo?: string;

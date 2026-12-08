@@ -1,12 +1,17 @@
 import type { Project } from "@/types";
+import { empty } from "./story";
 
 /**
  * Portfolio projects, based on the "Projects" section of the CV.
  *
  * To add a project: copy one entry and change the `slug` (it becomes the URL:
  * /projects/<slug>). Images live in /public/images/projects/<folder>/.
- * Add real screenshots to `gallery` (recommended 1600×1000). Sections whose
- * list is empty (problem, features, outcomes…) are hidden on the detail page.
+ * Add real screenshots to `gallery` (recommended 1600×1000).
+ *
+ * Each project is told as a `story` in six chapters (see data/story.ts). Every chapter
+ * opens with one first-person `statement`, in the voice of the home statement, then
+ * backs it up with `body`, `stats` or `quotes`. Use `empty` for a chapter with nothing
+ * true to say yet: it shows as "[EMPTY]" on the case study and is skipped on the home page.
  */
 
 const cover = (folder: string) => `/images/projects/${folder}/cover.webp`;
@@ -16,7 +21,7 @@ export const allProjects: Project[] = [
   {
     slug: "seagis",
     featured: true,
-    title: "Seagis iOS App",
+    title: "Seagis - iOS Seaweed Farming App",
     category: "Data Engineering",
     year: "2026",
     summary:
@@ -31,27 +36,30 @@ export const allProjects: Project[] = [
     technologies: ["Swift", "Python", "PostgreSQL", "Supabase", "GitHub", "Spec-Driven Development"],
     role: "Data Orchestrator",
     duration: "Oct 2026 – Present",
-    problem: [],
-    objectives: [
-      "Integrate IoT temperature readings with regional data.",
-      "Keep data traceable and aligned on an hourly basis.",
-      "Define a clear implementation scope with testable requirements.",
-    ],
-    solution: [
-      "I built an environmental data pipeline that integrates IoT temperature readings and regional data, and designed data contracts and quality checks so the data stays traceable and aligned hour by hour.",
-      "I applied Spec-Driven Development (SDD) to define the implementation scope and testable requirements.",
-    ],
+    story: {
+      created: {
+        statement: "I built the data pipeline that tells an iOS app what the sea is doing.",
+        body: [
+          "Seagis is an iOS app about the sea, and it is only as good as the data behind it. As the team's Data Orchestrator, I built the environmental pipeline that brings IoT temperature readings and regional data together into one source the app can trust.",
+        ],
+      },
+      thinking: {
+        statement: "I write down what done looks like before I write any code.",
+        body: [
+          "I used Spec-Driven Development (SDD) to pin down the implementation scope and turn it into testable requirements before building.",
+          "Every source is held to a data contract that says what it must provide, and quality checks keep the readings traceable and aligned hour by hour.",
+        ],
+      },
+      impact: empty,
+      voices: empty,
+      together: empty,
+      achievements: empty,
+    },
     features: [
       { title: "IoT + regional data", description: "Temperature readings from IoT devices joined with regional data." },
       { title: "Data contracts", description: "Defined contracts describe what each data source must provide." },
       { title: "Quality checks", description: "Checks keep the data traceable and aligned hour by hour." },
     ],
-    contributions: [
-      "Built the environmental data pipeline.",
-      "Designed the data contracts and quality checks.",
-      "Applied Spec-Driven Development to scope the implementation and its requirements.",
-    ],
-    outcomes: [],
   },
   {
     slug: "hiroop",
@@ -71,27 +79,37 @@ export const allProjects: Project[] = [
     technologies: ["Python", "Flask", "TensorFlow", "Keras", "Librosa", "NumPy", "REST API"],
     role: "Machine Learning Engineer",
     duration: "Nov 2024 – Dec 2024",
-    problem: [],
-    objectives: [
-      "Classify WAV recordings into five respiratory sound classes.",
-      "Serve predictions through a REST API.",
-    ],
-    solution: [
-      "I developed an audio feature extraction pipeline using MFCC, Mel spectrograms and chroma features, and trained the classifier with TensorFlow and Keras.",
-      "A Flask API accepts WAV recordings, runs them through the pipeline and returns a prediction across the five classes.",
-    ],
+    story: {
+      created: {
+        statement: "I taught a model to tell five kinds of breathing apart by sound.",
+        body: [
+          "Hiroop listens to a WAV recording of someone breathing and predicts which of five respiratory sound classes it belongs to. I built the audio feature extraction pipeline and the Flask API that serves the predictions.",
+        ],
+      },
+      thinking: {
+        statement: "I turn raw sound into something a model can actually read.",
+        body: [
+          "A model can't learn much from a raw waveform, so each recording is first turned into three views of the sound with Librosa: MFCCs, a Mel spectrogram and chroma features.",
+          "The classifier is trained on those features with TensorFlow and Keras, and the same pipeline runs inside the API, so a new recording is processed exactly like the training data.",
+        ],
+      },
+      impact: empty,
+      voices: empty,
+      together: empty,
+      achievements: {
+        statement: "It took first place at a national data science tournament.",
+        body: [
+          "Hiroop won 1st place at Turnamen Sains Data Nasional (TSDN) 2024, organised by Data Academy.",
+        ],
+        stats: [
+          { value: "1st", label: "Place at TSDN 2024" },
+        ],
+      },
+    },
     features: [
       { title: "Audio feature extraction", description: "MFCC, Mel spectrogram and chroma features extracted with Librosa." },
       { title: "Five-class prediction", description: "Each recording is classified into one of five respiratory sound classes." },
       { title: "REST API", description: "A Flask endpoint takes a WAV file and returns the prediction." },
-    ],
-    contributions: [
-      "Built the audio feature extraction pipeline.",
-      "Built the Flask API that processes recordings and returns predictions.",
-    ],
-    outcomes: [
-      { value: "1st", label: "Place at TSDN 2024" },
-      { value: "5", label: "Respiratory sound classes" },
     ],
     outcomeSummary: "Hiroop won first place at Turnamen Sains Data Nasional (TSDN) 2024, organized by Data Academy.",
   },
@@ -120,26 +138,37 @@ export const allProjects: Project[] = [
     ],
     role: "AI Engineer",
     duration: "Dec 2024 – Jan 2025",
-    problem: [],
-    objectives: [
-      "Generate emotion-aware motivational text for students.",
-      "Measure the improvement over the base model.",
-    ],
-    solution: [
-      "I fine-tuned Llama 3.2 1B with LoRA (PEFT, Unsloth) and evaluated it with ROUGE and BERTScore on 112 test examples.",
-    ],
+    story: {
+      created: {
+        statement: "I fine-tuned a small language model to motivate students the way they need it.",
+        body: [
+          "Emodu writes motivational text for students that responds to how they feel. I fine-tuned Llama 3.2 1B with LoRA (PEFT, with Unsloth) to generate it.",
+        ],
+      },
+      thinking: {
+        statement: "I don't call a model better until I can measure it against the one before.",
+        body: [
+          "Instead of judging the output by eye, I compared the fine-tuned model with the base model on 112 test examples, scored with ROUGE and BERTScore.",
+        ],
+      },
+      impact: {
+        statement: "Fine-tuning lifted BERTScore F1 from 0.6878 to 0.7238.",
+        body: [
+          "On the same 112 test examples, the fine-tuned model scored higher than the base model it started from.",
+        ],
+        stats: [
+          { value: "0.7238", label: "BERTScore F1 (base model: 0.6878)" },
+          { value: "112", label: "Test examples evaluated" },
+        ],
+      },
+      voices: empty,
+      together: empty,
+      achievements: empty,
+    },
     features: [
       { title: "LoRA fine-tuning", description: "Parameter-efficient fine-tuning of Llama 3.2 1B." },
       { title: "Affective generation", description: "Motivational text that takes the student's emotion into account." },
       { title: "Evaluation", description: "Compared against the base model with ROUGE and BERTScore." },
-    ],
-    contributions: [
-      "Fine-tuned Llama 3.2 1B using LoRA.",
-      "Evaluated the model against the base model on 112 test examples.",
-    ],
-    outcomes: [
-      { value: "0.7238", label: "BERTScore F1 (base model: 0.6878)" },
-      { value: "112", label: "Test examples evaluated" },
     ],
     outcomeSummary: "The fine-tuned model improved BERTScore F1 from 0.6878 to 0.7238 compared with the base model.",
   },
@@ -160,37 +189,41 @@ export const allProjects: Project[] = [
     technologies: ["Swift", "SwiftUI", "App Clips", "Vision", "XcodeGen", "Fastlane", "SwiftLint"],
     role: "iOS Developer",
     duration: "2026",
-    problem: [
-      "Organizers need a simple way to create collection events, say which clothes they accept and track capacity and donors.",
-      "Donors often don't know whether their clothes qualify, which parts must be removed, or how to label the parcel.",
-    ],
-    objectives: [
-      "Let donors join an event without installing the full app.",
-      "Check clothing eligibility on the device before it is sent.",
-      "Give every parcel a label the organizer can match to a booking.",
-    ],
-    solution: [
-      "The main app is for organizers: a dashboard, a three-step event setup with a map location picker, donation categories and capacity.",
-      "The App Clip is for donors: event details, a donor form, an on-device clothing scan, a shipping method and a QR label to share.",
-      "I prototyped the clothing check separately first (Vision FeaturePrint with a small classifier on top), tested it by pointing a phone at clothes, then ported it into the app.",
-    ],
+    story: {
+      created: {
+        statement: "I made checking old clothes for donation as easy as pointing a phone at them.",
+        body: [
+          "Textile-waste organizers need a simple way to run collection drives, and donors often don't know whether their clothes qualify, which parts to remove or how to label the parcel.",
+          ".kumpul answers both: an iOS app where organizers set up and track events, and an App Clip where donors join an event without installing anything. I built the on-device clothing scan and the QR parcel label.",
+        ],
+      },
+      thinking: {
+        statement: "I prove an idea on its own before I put it in the app.",
+        body: [
+          "I prototyped the clothing check separately first, with Vision FeaturePrint and a small classifier on top, and tested it by pointing a phone at real clothes.",
+          "Once it held up, I ported it into the App Clip, redesigned the scan camera and built the result sheet, so donors always see whether the scan is checking, accepted or rejected.",
+        ],
+      },
+      impact: empty,
+      voices: empty,
+      together: {
+        statement: "I keep a shared codebase tidy for everyone working in it.",
+        body: [
+          "Besides owning the donor scan and the label export, I added SwiftLint to the build phase, so everyone's code is checked the same way on every build.",
+        ],
+      },
+      achievements: empty,
+    },
     features: [
       { title: "Organizer app", description: "Create events with location, accepted categories and capacity, and see a recap." },
       { title: "Donor App Clip", description: "Opens straight into an event, with no full install needed." },
       { title: "On-device clothing scan", description: "The camera checks clothing with Vision, and shows checking, accepted and rejected states." },
       { title: "QR parcel label", description: "A label with a QR code, exported through the share sheet." },
     ],
-    contributions: [
-      "Built the clothing scan: the Vision FeaturePrint prototype and its port into the App Clip.",
-      "Redesigned the scan camera and built the scan result sheet.",
-      "Built the label export through the share sheet.",
-      "Added SwiftLint to the build phase.",
-    ],
-    outcomes: [],
   },
   {
     slug: "lilo",
-    title: "LILO - Lights In Lights Out",
+    title: "LILO: Lights In Lights Out - iOS Game",
     category: "Game Development",
     year: "2026",
     summary:
@@ -206,16 +239,30 @@ export const allProjects: Project[] = [
     role: "Game Developer",
     duration: "2026",
     team: "6 people: art and illustration, UI, sound and level design",
-    problem: [],
-    objectives: [
-      "Build tension from limited light, limited lives and sound.",
-      "Make it playable with touch controls on a phone.",
-    ],
-    solution: [
-      "The flashlight is the main resource: it shows the way but its battery runs down, so spare batteries have to be found.",
-      "Noise is a mechanic. Sprinting is louder, and the creature can hear the player and investigate or give chase, so hiding is part of play.",
-      "Three office floors, each locked behind an access key, are tied together with story scenes that branch.",
-    ],
+    story: {
+      created: {
+        statement: "I built a horror game where your flashlight is your lifeline.",
+        body: [
+          "LILO is a mobile survival horror game set in a dark office. The player searches three floors for each access key and spare batteries, and tries to reach the exit while a creature hunts by sound. I built it in Unity as the team's game developer.",
+        ],
+      },
+      thinking: {
+        statement: "I design fear out of limits: light, lives and sound.",
+        body: [
+          "The flashlight shows the way, but its battery runs down, so every trip into the dark is a trade-off.",
+          "Noise is a mechanic. Sprinting is louder and the creature can hear it, so hiding becomes part of play, and the on-screen joystick is simply pushed further to sprint.",
+        ],
+      },
+      impact: empty,
+      voices: empty,
+      together: {
+        statement: "I turned the work of a six-person team into one playable game.",
+        body: [
+          "The team of six covered art and illustration, UI, sound and level design. As the game developer, I brought those pieces together in Unity 6 and shipped builds to testers through TestFlight.",
+        ],
+      },
+      achievements: empty,
+    },
     features: [
       { title: "Flashlight and batteries", description: "Light to see by, with a charge that runs low and batteries to find." },
       { title: "Sound-driven creature", description: "The creature hears the player's noise and may investigate or chase." },
@@ -223,11 +270,6 @@ export const allProjects: Project[] = [
       { title: "Three floors and branching story", description: "Each floor needs its access key; story scenes have branching outcomes." },
       { title: "Touch controls", description: "An on-screen joystick, pushed further to sprint." },
     ],
-    contributions: [
-      "Developed the game in Unity as the team's game developer.",
-      "Shipped builds to testers through TestFlight.",
-    ],
-    outcomes: [],
   },
   {
     slug: "catch-the-scott",
@@ -253,28 +295,32 @@ export const allProjects: Project[] = [
     ],
     role: "iOS Developer",
     duration: "2026",
-    problem: [],
-    objectives: [
-      "Make a real casting and reeling motion the input.",
-      "Keep the phone a pure controller and put the whole game on the Mac.",
-    ],
-    solution: [
-      "One rule shaped the design: the rod is an input device and the world is the game. The iPhone only captures motion, calibration and cast or reel intent, shows its connection and plays haptics.",
-      "Motion from Core Motion is read into rod states and cast results in a shared Swift package, so both apps agree on the same contracts.",
-      "The iPhone connects to the Mac over Core Bluetooth. The Mac runs the game as a state machine: connect, calibrate, cast, splash, bite, fight, then catch or escape.",
-    ],
+    story: {
+      created: {
+        statement: "I turned an iPhone into a fishing rod.",
+        body: [
+          "Catch The Scott splits a fishing game across two devices. You cast and reel with the iPhone, it streams its motion over Bluetooth to a RealityKit lake on the Mac, and the fight comes back to your hand as haptics.",
+          "I built the motion pipeline, the Bluetooth link between the two and the game on the Mac.",
+        ],
+      },
+      thinking: {
+        statement: "One rule shaped the whole design: the rod is input, the world is the game.",
+        body: [
+          "The iPhone only captures motion, calibration and cast or reel intent, shows its connection and plays haptics. Everything else lives on the Mac.",
+          "I tested Core Haptics and rod motion in small prototypes first. Motion is turned into rod states and cast results in a shared Swift package, so both apps agree on the same contracts, and the Mac runs the game as a state machine: connect, calibrate, cast, splash, bite, fight, then catch or escape.",
+        ],
+      },
+      impact: empty,
+      voices: empty,
+      together: empty,
+      achievements: empty,
+    },
     features: [
       { title: "Phone as rod", description: "Casting and reeling are read from the iPhone's motion sensors." },
       { title: "Bluetooth link", description: "The rod streams to the Mac over Core Bluetooth." },
       { title: "Haptic fight", description: "Bites and line tension are felt through Core Haptics." },
       { title: "RealityKit world", description: "The lake, fish, cast meter, line tension and results live on the Mac." },
     ],
-    contributions: [
-      "Built the motion pipeline from tested prototypes of Core Haptics and rod motion.",
-      "Built the Bluetooth link between rod and world.",
-      "Built the fishing game on the Mac, from calibration to catch.",
-    ],
-    outcomes: [],
   },
   {
     slug: "stack-house",
@@ -293,31 +339,43 @@ export const allProjects: Project[] = [
     technologies: ["Swift", "SwiftUI", "SpriteKit", "XcodeGen", "XCTest"],
     role: "Game Developer",
     duration: "2026",
-    problem: [],
-    objectives: [
-      "Turn poker hands into a fast falling-block puzzle.",
-      "Reward planning, variety and cascades, and chase a personal best.",
-    ],
-    solution: [
-      "SwiftUI draws the screens and HUD and SpriteKit runs the board. Each placement is scanned for poker hands, cleared, dropped by gravity and scanned again until the board settles.",
-      "A Joker clear holds new cards and input until its animation ends. Pausing freezes timers and resuming keeps the time left.",
-      "The project is generated from a single XcodeGen spec and covered by unit and UI tests.",
-    ],
+    story: {
+      created: {
+        statement: "I made a falling-card puzzle where poker hands clear the board.",
+        body: [
+          "Stack House is an arcade puzzle for iPhone. Cards fall onto a 5×10 board, and lining up poker hands across or down clears them. Gravity pulls the rest into cascades, Jokers rescue a bad board, and Frenzy raises the tempo.",
+        ],
+      },
+      thinking: {
+        statement: "I break a game into small pieces and prove each one works.",
+        body: [
+          "Every placement is scanned for poker hands, cleared, dropped by gravity and scanned again until the board settles. Edge cases got their own rules: a Joker clear holds new cards and input until its animation ends, and pausing freezes every timer.",
+          "I worked through 27 gameplay and quality tickets, each in its own commit, generated the project from a single XcodeGen spec and covered it with automated tests.",
+        ],
+        stats: [
+          { value: "27", label: "Tickets, one commit each" },
+          { value: "41", label: "Automated tests (39 unit, 2 UI)" },
+        ],
+      },
+      impact: empty,
+      voices: empty,
+      together: empty,
+      achievements: {
+        statement: "It placed third at the Academy's game jam.",
+        body: [
+          "Stack House won 3rd place at the Academy-level Very Disco Local Game Jam at Apple Developer Academy @ UC Jakarta.",
+        ],
+        stats: [
+          { value: "3rd", label: "Place at the Very Disco Local Game Jam" },
+        ],
+      },
+    },
     features: [
       { title: "Poker-hand matching", description: "Hands clear in both directions; a regular Flush clears only across." },
       { title: "Cascades", description: "Cards fall after a clear and can set off further matches." },
       { title: "Joker", description: "A rescue resource that clears cards when the board gets tight." },
       { title: "Frenzy", description: "A mode that raises the tempo, with a 2× score multiplier." },
       { title: "Accessibility", description: "Supports large text and reduced motion, with saved sound, music and haptics settings." },
-    ],
-    contributions: [
-      "Built the game in Swift with SwiftUI and SpriteKit.",
-      "Implemented all 27 gameplay and quality tickets, each in its own commit.",
-      "Covered the game with 39 unit tests and 2 UI smoke tests.",
-    ],
-    outcomes: [
-      { value: "3rd", label: "Place at the Very Disco Local Game Jam" },
-      { value: "41", label: "Automated tests (39 unit, 2 UI)" },
     ],
     outcomeSummary: "Stack House won 3rd place at the Academy-level Very Disco Local Game Jam.",
   },
@@ -347,33 +405,42 @@ export const allProjects: Project[] = [
     ],
     role: "AI Automation",
     duration: "Nov 2025 – Aug 2026",
-    problem: [],
-    objectives: [
-      "Produce forecast articles from live market data and news.",
-      "Keep every article compliant, sourced and SEO-ready.",
-      "Keep scraping and LLM costs down.",
-    ],
-    solution: [
-      "A two-stage pipeline turns market APIs and scraped news into forecast articles, written by 9 section agents.",
-      "Typed JSON data contracts, 18+ reusable prompt modules and 10+ QA reviewers keep the output consistent, and a fail-closed verifier gate checks compliance, sourcing and SEO rules before anything goes out.",
-      "Relevance filtering and deduplication run before scraping, and token usage was trimmed across the workflows.",
-    ],
+    story: {
+      created: {
+        statement: "I built a newsroom of AI agents that turns market data into published articles.",
+        body: [
+          "The platform researches, writes and checks financial market articles. A two-stage pipeline turns market APIs and scraped news into forecast articles, written section by section by 9 agents.",
+          "In all I architected 4 production workflows and 20+ AI agents, plus a Claude Code skill that produced technical-analysis guides end to end from a Jira queue.",
+        ],
+      },
+      thinking: {
+        statement: "I don't trust an AI writer without an AI editor behind it.",
+        body: [
+          "Typed JSON data contracts and 18+ reusable prompt modules keep every agent's output consistent, and 10+ QA reviewer agents read it before anyone else does.",
+          "At the end sits a fail-closed verifier gate: an article that fails a compliance, sourcing or SEO rule does not go out.",
+        ],
+      },
+      impact: {
+        statement: "I cut the cost of feeding it by about half.",
+        body: [
+          "Relevance filtering and deduplication now run before anything is scraped, which cut web scraping costs by about 50%, and token usage was trimmed across the workflows.",
+          "The guide generator produced 53 technical-analysis guides, each fact-checked against a 20+ item compliance checklist.",
+        ],
+        stats: [
+          { value: "~50%", label: "Lower web scraping costs" },
+          { value: "20+", label: "AI agents across 4 production workflows" },
+          { value: "53", label: "Technical-analysis guides produced" },
+        ],
+      },
+      voices: empty,
+      together: empty,
+      achievements: empty,
+    },
     features: [
       { title: "Forecast pipeline", description: "Market APIs and scraped news become forecast articles through 9 section agents." },
       { title: "QA reviewers", description: "10+ reviewer agents and 18+ reusable prompt modules." },
       { title: "Verifier gate", description: "A fail-closed check for compliance, sourcing and SEO rules." },
       { title: "Guide generator", description: "A Claude Code skill that produced 53 technical-analysis guides from a Jira queue, with fact-checking and a 20+ item compliance checklist." },
-    ],
-    contributions: [
-      "Architected 4 production workflows and 20+ AI agents.",
-      "Designed the data contracts, prompt modules, QA reviewers and verifier gate.",
-      "Cut web scraping costs by about 50% and trimmed LLM token usage.",
-      "Built the Claude Code skill that produced 53 technical-analysis guides end to end.",
-    ],
-    outcomes: [
-      { value: "~50%", label: "Lower web scraping costs" },
-      { value: "20+", label: "AI agents across 4 production workflows" },
-      { value: "53", label: "Technical-analysis guides produced" },
     ],
     outcomeSummary:
       "Relevance filtering and deduplication cut web scraping costs by about 50%, across 4 production workflows and 20+ agents.",
@@ -392,17 +459,30 @@ export const allProjects: Project[] = [
     technologies: ["Python", "Google Sheets", "Tableau", "Tableau Server"],
     role: "Business Insight & Data Science Intern",
     duration: "2025",
-    problem: [
-      "Performance analysis relied mostly on sales data, with no proper external data on the economy to plan against.",
-    ],
-    objectives: [
-      "Bring Indonesia's economic and financial statistics into one analysis-ready dataset.",
-      "Make them readable in a dashboard published to the company's internal portal.",
-    ],
-    solution: [
-      "I collected 12 SEKI categories, transformed them into a consistent dataset and visualized them in Tableau.",
-      "The dashboard was published to Tableau Server and the company's internal portal.",
-    ],
+    story: {
+      created: {
+        statement: "I put Indonesia's economy on one screen for the people who plan against it.",
+        body: [
+          "SEKI (Statistik Ekonomi dan Keuangan Indonesia) is Indonesia's official set of economic and financial statistics. I collected 12 of its categories, turned them into one analysis-ready dataset and built a Tableau dashboard on top.",
+        ],
+      },
+      thinking: {
+        statement: "I look for what the sales numbers can't explain.",
+        body: [
+          "Performance analysis relied mostly on sales data, with no proper picture of the economy to plan against.",
+          "So I brought in the context: GDP, interest rates, inflation, consumer prices for 90 cities, exchange rates, savings, exports and imports, foreign reserves, the current account, trade price indices and investment.",
+        ],
+      },
+      impact: {
+        statement: "Planning teams can now read market conditions next to their own data.",
+        body: [
+          "The dashboard is published on Tableau Server and the company's internal portal, where planning teams already work.",
+        ],
+      },
+      voices: empty,
+      together: empty,
+      achievements: empty,
+    },
     features: [
       {
         title: "12 categories",
@@ -411,11 +491,6 @@ export const allProjects: Project[] = [
       },
       { title: "Tableau dashboard", description: "Published to Tableau Server and the internal portal." },
     ],
-    contributions: [
-      "Collected and transformed the SEKI data.",
-      "Built and published the Tableau dashboard.",
-    ],
-    outcomes: [],
   },
   {
     slug: "sashimi",
@@ -434,20 +509,36 @@ export const allProjects: Project[] = [
     technologies: ["Python", "Google Sheets", "Tableau", "Tableau Server", "Mapbox"],
     role: "Business Insight & Data Science Intern",
     duration: "Apr 2025 – Jul 2025",
-    problem: [
-      "Monitoring and analysis focused on sales data, while demand creation needs to understand customers, the economy and regional differences.",
-      "Without that data, demand creation was planned the same way everywhere, with no prior analysis.",
-    ],
-    objectives: [
-      "Collect external data from many sources into one datamart.",
-      "Build reports and analysis to plan demand creation activities.",
-      "Let activities be tailored to each region's characteristics.",
-    ],
-    solution: [
-      "Statistics from Badan Pusat Statistik (BPS), 2015 to 2024, were collected and processed: birth rate, GINI ratio, inflation, population by age, children under five, exclusive breastfeeding, pregnant women, civil servants, health workers, spending per capita, regional GDP and minimum wage.",
-      "These sit in a datamart next to existing sales data, and feed five Tableau dashboards linked by navigation and shared Year and Select Data filters.",
-      "Maps colour each province, and city or district for West and Central Java, by the selected measure, with rankings down to subdistrict level.",
-    ],
+    story: {
+      created: {
+        statement: "I built the market map that lets demand creation plan region by region.",
+        body: [
+          "Sashimi (Sales Analytics & Strategic Holistic Integrated Marketing Intelligence) is a datamart of national statistics from 2015 to 2024 and five linked Tableau dashboards that put demography, economy and workforce next to sales.",
+        ],
+      },
+      thinking: {
+        statement: "I start from the question, then find the data that answers it.",
+        body: [
+          "Monitoring focused on sales, but demand creation needs to understand customers, the economy and how regions differ. Without that data, every region was planned the same way.",
+          "I chose the indicators that describe those differences from Badan Pusat Statistik (BPS): birth rate, GINI ratio, inflation, population by age, children under five, exclusive breastfeeding, pregnant women, civil servants, health workers, spending per capita, regional GDP and minimum wage.",
+          "The maps colour each province, and each city or district for West and Central Java, with rankings down to subdistrict level. A scatter view lets planners test how any two measures relate.",
+        ],
+      },
+      impact: {
+        statement: "I gave demand creation a way to plan each region on its own terms.",
+        body: [
+          "The five dashboards are linked by shared Year and Select Data filters, and published on Tableau Server and the company's internal portal.",
+        ],
+      },
+      voices: empty,
+      together: {
+        statement: "I agree on what the business needs before I build anything.",
+        body: [
+          "I wrote the business requirements document and the dashboard mockups first, then collected the data and built the dashboards to match them.",
+        ],
+      },
+      achievements: empty,
+    },
     features: [
       { title: "Demography", description: "Population, age groups, birth rate, children under five and exclusive breastfeeding rates by area." },
       { title: "Social economy", description: "GINI ratio, minimum wage, spending per capita and regional GDP." },
@@ -455,12 +546,6 @@ export const allProjects: Project[] = [
       { title: "Overview", description: "A scorecard across all three categories next to sales by region." },
       { title: "Scatter relations", description: "Plot any two measures against each other, with averages and trend histograms." },
     ],
-    contributions: [
-      "Wrote the business requirements document and dashboard mockups.",
-      "Collected and transformed the external data for the datamart.",
-      "Built the five Tableau dashboards and published them to Tableau Server and the internal portal.",
-    ],
-    outcomes: [],
   },
   {
     slug: "fluxync",
@@ -480,24 +565,38 @@ export const allProjects: Project[] = [
     role: "Machine Learning Engineer",
     duration: "Jun 2024 – Jul 2024",
     github: "https://github.com/calzkmal/fluxync-model",
-    problem: [],
-    objectives: ["Classify images as neutral or NSFW.", "Improve on the first model's accuracy."],
-    solution: [
-      "The dataset of 8,320 images was split into 4,480 for training, 2,560 for validation and 1,280 for testing.",
-      "The first model reached 78.2% test accuracy. After comparing NASNetMobile and ResNet50V2, MobileNetV2 transfer learning raised it to 95.3%.",
-    ],
+    story: {
+      created: {
+        statement: "I built a model that flags NSFW images automatically.",
+        body: [
+          "Fluxync classifies an image as neutral or NSFW, and serves the model through an API so other apps can ask it.",
+        ],
+      },
+      thinking: {
+        statement: "When my first model stalled at 78%, I compared before I committed.",
+        body: [
+          "My first CNN reached 78.2% test accuracy. Rather than tuning it blindly, I moved to transfer learning and tested NASNetMobile and ResNet50V2 before choosing MobileNetV2.",
+          "The 8,320 images were split into 4,480 for training, 2,560 for validation and 1,280 for testing, so the final number comes from images the model never saw.",
+        ],
+      },
+      impact: {
+        statement: "I raised test accuracy from 78.2% to 95.3%.",
+        body: [
+          "Measured on the 1,280 held-out test images.",
+        ],
+        stats: [
+          { value: "95.3%", label: "Test accuracy (first model: 78.2%)" },
+          { value: "8,320", label: "Images in the dataset" },
+        ],
+      },
+      voices: empty,
+      together: empty,
+      achievements: empty,
+    },
     features: [
       { title: "Transfer learning", description: "A MobileNetV2 base with a binary classification head." },
       { title: "Model comparison", description: "NASNetMobile and ResNet50V2 tested before choosing MobileNetV2." },
       { title: "API", description: "The model served for image predictions." },
-    ],
-    contributions: [
-      "Trained and evaluated the classifier.",
-      "Compared base models and chose MobileNetV2.",
-    ],
-    outcomes: [
-      { value: "95.3%", label: "Test accuracy (first model: 78.2%)" },
-      { value: "8,320", label: "Images in the dataset" },
     ],
     outcomeSummary: "Test accuracy rose from 78.2% to 95.3% on 1,280 held-out images.",
   },
@@ -520,36 +619,51 @@ export const allProjects: Project[] = [
     duration: "Nov 2026",
     github: "https://github.com/De-Voeux/nasa-cctw-web",
     demo: "https://seamon.seagis.app",
-    problem: [
-      "Seaweed farmers and researchers in Southeast Asia have no simple way to see how sea temperature, rainfall, salinity or pH have changed around their farms over the long term.",
-      "Satellite and ocean model data exist, but they come in different formats, resolutions and time ranges.",
-    ],
-    objectives: [
-      "Meet the challenge brief: choose a variable, get data for a region, show a long time series, and report the rate of change and whether it is significant.",
-      "Stay honest about the data: values describe the open sea around a region, not a farm, and say nothing about disease.",
-    ],
-    solution: [
-      "A Python CLI extracts monthly data for 48 coastal zones in 19 regions: MUR sea surface temperature, GPM IMERG rainfall, NASA POWER weather, and Copernicus Marine salinity, currents, nitrate, phosphate and pH.",
-      "The data is loaded into Supabase: 215,424 rows, 264 months per zone per dataset. Missing months stay missing instead of being filled with zeros.",
-      "Each region gets yearly averages tested with Mann-Kendall and Sen's slope, with a 95% confidence interval and a monthly climatology.",
-      "The dashboard is a three.js globe with a side panel, deployed on Cloudflare Workers.",
-    ],
+    story: {
+      created: {
+        statement: "I turned 22 years of satellite data into answers a seaweed farmer can read.",
+        body: [
+          "Seaweed farmers and researchers in Southeast Asia have no simple way to see how the sea around their farms has changed. The data exists, but in different formats, resolutions and time ranges.",
+          "SEAmon is a web atlas: pick a variable and a farming region, see its time series from 2003 to 2024, and get the trend, its rate of change and what it means for the seaweed grown there. I built the data side: the extractor, the trend analysis and the Trend Detective flow.",
+        ],
+      },
+      thinking: {
+        statement: "I'd rather say what the data can't show than pretend it can.",
+        body: [
+          "Values describe the open sea around a region, not a single farm, and the panel says plainly that the data cannot detect disease or pathogens.",
+          "Missing months stay missing instead of being filled with zeros, the extractor plans size and cost before any download, and every trend is tested with Mann-Kendall and Sen's slope with a 95% confidence interval.",
+        ],
+      },
+      impact: {
+        statement: "The data shows the sea warming and its pH falling around Southeast Asia's seaweed farms.",
+        body: [
+          "Sea temperature and air temperature rise clearly in almost every region, and pH falls clearly in all of them. A daily job keeps the data topped up and fills missed days.",
+        ],
+        stats: [
+          { value: "215,424", label: "Monthly rows loaded into Supabase" },
+          { value: "22 years", label: "Of data per zone (2003–2024)" },
+          { value: "19", label: "Seaweed farming regions" },
+        ],
+      },
+      voices: empty,
+      together: {
+        statement: "I built the data side so the rest of the team could build on it.",
+        body: [
+          "I owned the pipeline from NASA and Copernicus into Supabase and the analysis on top, and added the trend and safe-range tools to the team's Ask SEAmon assistant.",
+        ],
+      },
+      achievements: {
+        statement: "I took on NASA's challenge to become an Earth System Trend Detective.",
+        body: [
+          "SEAmon was built for NASA Space Apps 2026, answering the challenge \"Be An Earth System Trend Detective!\".",
+        ],
+      },
+    },
     features: [
       { title: "Trend Detective", description: "A guided three-step flow: pick a question such as \"Is the sea getting warmer?\", pick a place, and read the answer with a chart, the trend line and a comparison across all regions." },
       { title: "Long-term change cards", description: "Each region shows Rising, Falling or No clear trend for every variable from 2003 to 2024." },
       { title: "Species safe ranges", description: "Sea temperature and salinity are checked against provisional ranges for each seaweed species reported in the region, with their sources." },
       { title: "What the data cannot show", description: "The panel states plainly that the data cannot detect disease or pathogens." },
-    ],
-    contributions: [
-      "Built the extractor: catalog checks, region boundaries, a size and cost plan before any download, fetch, validation and export to Supabase.",
-      "Loaded and verified 22 years of monthly data for every zone.",
-      "Wrote the trend analysis and the Trend Detective flow, and added the trend and safe-range tools to the Ask SEAmon assistant.",
-      "Set up a daily job that tops up the newest data and fills missed days.",
-    ],
-    outcomes: [
-      { value: "215,424", label: "Monthly rows loaded into Supabase" },
-      { value: "22 years", label: "Of data per zone (2003–2024)" },
-      { value: "19", label: "Seaweed farming regions" },
     ],
     outcomeSummary:
       "Sea temperature and air temperature rise clearly in almost every region, and pH falls clearly in all of them.",

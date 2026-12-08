@@ -5,6 +5,7 @@ import { bodyFont, displayFont } from "@/components/home/fonts";
 import { ProjectArt, artFrameBackground } from "@/components/home/ProjectArt";
 import { profile } from "@/data/profile";
 import { getProject } from "@/data/projects";
+import { storyBeats, storyStats } from "@/data/story";
 import { projectGroups } from "@/data/projectGroups";
 import { achievements } from "@/data/achievements";
 import { displayName, focusAreas } from "@/data/home";
@@ -142,9 +143,9 @@ export default function PrintPage() {
                   </div>
                   <div className="print-right">
                     <ol className="home-points">
-                      {p.features.map((f, n) => (
-                        <li key={n}>
-                          <em>#{n + 1}</em> <b>{f.title}</b> {f.description}
+                      {storyBeats(p).map((beat) => (
+                        <li key={beat.key}>
+                          <em className="home-point-label">{beat.label}</em> {beat.text}
                         </li>
                       ))}
                       {p.outcomeSummary && (
@@ -153,9 +154,9 @@ export default function PrintPage() {
                         </li>
                       )}
                     </ol>
-                    {p.outcomes.length > 0 && (
+                    {storyStats(p).length > 0 && (
                       <dl className="print-stats">
-                        {p.outcomes.slice(0, 3).map((o) => (
+                        {storyStats(p).slice(0, 3).map((o) => (
                           <div key={o.label}>
                             <dt>{o.value}</dt>
                             <dd>{o.label}</dd>
@@ -180,7 +181,6 @@ export default function PrintPage() {
         <div className="home-col">
           <header className="home-head">
             <h2>Recognition</h2>
-            <p>+Awards &amp; Roles</p>
           </header>
           <ul className="home-rows">
             {rows.map((r) => (

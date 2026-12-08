@@ -5,14 +5,15 @@
 
 export const siteConfig = {
   /** Site title everywhere: browser tab, link previews ("Page | Calzy Portfolio" on inner pages). */
-  siteName: "Calzy Portfolio",
+  siteName: "Calzy Indyramdhani",
   keywords: [
     "portfolio",
     "Calzy Akmal Indyramdhani",
     "software engineer",
-    "AI automation",
+    "ai automation",
     "LLM",
-    "data pipeline",
+    "ai engineer",
+    "data engineer",
     "machine learning",
     "n8n",
     "Python",

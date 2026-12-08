@@ -136,14 +136,12 @@ body:has(.print) {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 .group-list li {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
   gap: 16px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--line);
   font-size: 14px;
 }
 .group-list em {
@@ -208,7 +206,6 @@ body:has(.print) {
   gap: 16px;
   margin: 0;
   padding-top: 18px;
-  border-top: 1px solid var(--line);
 }
 .print-stats dt {
   font-family: var(--home-display), system-ui, sans-serif;
@@ -277,7 +274,7 @@ body:has(.print) {
  * narrow (max-width: 1080px) layout. Pin the wide layout here instead.
  */
 .print .sheet-hero .home-hero-name {
-  border-right: 1px solid var(--line);
+  border-right: 0;
   border-bottom: 0;
   padding: 0 0 56px;
 }
