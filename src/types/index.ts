@@ -110,6 +110,97 @@ export interface Project {
   outcomeSummary?: string;
   github?: string;
   demo?: string;
+  /**
+   * Optional product-launch layout for the case study (hero, product screens, a scroll-driven
+   * demo, the build). When set, /projects/<slug> renders the showcase instead of the six chapters.
+   */
+  showcase?: ProjectShowcase;
+}
+
+export interface ShowcaseImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** CSS object-position when the image is cropped. */
+  position?: string;
+}
+
+/** One app screen in "Meet …": the phone shows `screen`, the side card shows `aside`. */
+export interface ShowcaseScreen {
+  name: string;
+  /** Short line under the name when it is the active one. */
+  kicker: string;
+  text: string;
+  screen: ShowcaseImage;
+  aside: ShowcaseImage & { caption: string };
+}
+
+export interface ShowcaseDemoStep {
+  /** Short label for the step chip in the demo frame. */
+  chip: string;
+  title: string;
+  text: string;
+}
+
+export type ShowcaseBuildKind = "problem" | "statement" | "work" | "stack";
+
+export interface ShowcaseBuildCard {
+  kind: ShowcaseBuildKind;
+  title: string;
+  text?: string;
+  /** For "stack": the tools, shown as chips. */
+  items?: string[];
+  /** Small label at the foot of the card. */
+  footer: string;
+}
+
+export interface ShowcaseFilm {
+  /** The YouTube video id, e.g. "Tr0WG2wFm1Y" from https://youtu.be/Tr0WG2wFm1Y. */
+  youtubeId: string;
+  title: string;
+  /** Button label, e.g. "See it work". */
+  label: string;
+}
+
+export interface ProjectShowcase {
+  hero: {
+    /** The big title, e.g. "Seagis". */
+    headline: string;
+    /** Smaller line under the headline, e.g. where it was made. Leave out to hide it. */
+    subheadline?: string;
+    lead: string;
+    media: ShowcaseImage;
+    icon?: ShowcaseImage;
+    badge: string;
+    /** Film played by the hero button. Without it, the button scrolls to the demo. */
+    film?: ShowcaseFilm;
+  };
+  /** Large statements lit word by word after the hero. Wrap a word in *stars* to colour it. */
+  statements: string[];
+  meet: { title: string; screens: ShowcaseScreen[] };
+  demo: {
+    /** Lines of the big intro title. */
+    title: string[];
+    intro: string;
+    /** Photos that float around the intro title. */
+    scatter: ShowcaseImage[];
+    /** Which interactive visual renders the demo frame. */
+    visual: "seagis-pipeline";
+    steps: ShowcaseDemoStep[];
+    /** Disclaimer under the frame. */
+    note: string;
+    /** Screen shown in the frame on the last step. */
+    appScreen?: ShowcaseImage;
+  };
+  build: { title: string; cards: ShowcaseBuildCard[] };
+  /** Last dark screen before the footer: one line that sweeps in, and a button under it. */
+  closing: {
+    statement: string;
+    cta: { label: string; href: string };
+  };
+  /** Small print in the footer's bottom row. */
+  footnote?: string;
 }
 
 export type AchievementCategory =

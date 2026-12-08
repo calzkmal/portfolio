@@ -15,10 +15,10 @@ const MUTED = "#8a8580";
 const LINE = "#e6e2dd";
 const ACCENT = "#9b1d1b";
 
-/** Mona Sans (the home page display face) as TTF; falls back to the built-in font if offline. */
+/** Plus Jakarta Sans (the site face) as TTF; falls back to the built-in font if offline. */
 async function displayFont() {
   try {
-    const css = await (await fetch("https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400")).text();
+    const css = await (await fetch("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400")).text();
     const url = css.match(/src: url\((.+?)\) format\('(?:truetype|opentype)'\)/)?.[1];
     return url ? await (await fetch(url)).arrayBuffer() : null;
   } catch {
@@ -37,7 +37,7 @@ export default async function OpenGraphImage() {
   ]);
   const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
   const [first, last] = displayName.split(" ");
-  const fontFamily = font ? "Mona Sans" : "sans-serif";
+  const fontFamily = font ? "Plus Jakarta Sans" : "sans-serif";
 
   return new ImageResponse(
     (
@@ -94,6 +94,6 @@ export default async function OpenGraphImage() {
         </div>
       </div>
     ),
-    { ...size, fonts: font ? [{ name: "Mona Sans", data: font, weight: 400, style: "normal" }] : undefined },
+    { ...size, fonts: font ? [{ name: "Plus Jakarta Sans", data: font, weight: 400, style: "normal" }] : undefined },
   );
 }

@@ -1,5 +1,6 @@
 import type { Project } from "@/types";
 import { empty } from "./story";
+import { seagisShowcase } from "./showcases/seagis";
 
 /**
  * Portfolio projects, based on the "Projects" section of the CV.
@@ -22,7 +23,7 @@ export const allProjects: Project[] = [
     slug: "seagis",
     featured: true,
     title: "Seagis - iOS Seaweed Farming App",
-    category: "Data Engineering",
+    category: "iOS App",
     year: "2026",
     summary:
       "An environmental data pipeline for an iOS app that integrates IoT temperature readings with regional data, with data contracts and quality checks for traceable, hourly alignment.",
@@ -60,6 +61,7 @@ export const allProjects: Project[] = [
       { title: "Data contracts", description: "Defined contracts describe what each data source must provide." },
       { title: "Quality checks", description: "Checks keep the data traceable and aligned hour by hour." },
     ],
+    showcase: seagisShowcase,
   },
   {
     slug: "hiroop",

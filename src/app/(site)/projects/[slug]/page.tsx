@@ -10,6 +10,7 @@ import { StoryStatement } from "@/components/home/Statement";
 import { isEmptyChapter, storyChapters } from "@/data/story";
 import type { StoryChapter } from "@/types";
 import { BackLink } from "@/components/page/BackLink";
+import { Showcase } from "@/components/showcase/Showcase";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -86,6 +87,8 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = getProject(slug);
   if (!project) notFound();
 
+  if (project.showcase) return <Showcase showcase={project.showcase} />;
+
   const [name, subtitle] = project.title.split(" - ");
   const facts = [
     { label: "Role", value: project.role },
@@ -98,9 +101,6 @@ export default async function ProjectPage({ params }: PageProps) {
     <article className="case">
       <header className="case-hero home-col">
         <BackLink />
-        <p className="case-kicker">
-          {project.category} · {project.year}
-        </p>
         <h1 className="case-title" data-reveal="head">
           {name}
         </h1>

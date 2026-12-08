@@ -239,7 +239,7 @@
 }
 .story-statement.is-empty {
   color: var(--faint);
-  font-family: var(--font-mono), monospace;
+  font-family: var(--home-display), system-ui, sans-serif;
   font-size: var(--fs-body);
   letter-spacing: 0;
 }

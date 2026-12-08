@@ -20,7 +20,7 @@
 
   background: var(--paper);
   color: var(--ink);
-  /* Fonts as on anri.framer.website: Mona Sans for all text, Work Sans for the nav and footer links. */
+  /* Plus Jakarta Sans for all text (see fonts.ts). */
   font-family: var(--home-display), system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Type scale matched to anri.framer.website: nothing under 16px; 18 for story text, 20 for subtitles. */
   --fs-body: 16px;
@@ -57,7 +57,7 @@ html.lenis {
   color: var(--paper);
 }
 
-/* ---------- Work Sans spots ---------- */
+/* ---------- Nav and footer links ---------- */
 .home-rail nav a,
 .home-socials {
   font-family: var(--home-body), system-ui, sans-serif;
