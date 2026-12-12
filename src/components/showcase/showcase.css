@@ -11,7 +11,7 @@
   --sc-sea: #0f6f95;
   --sc-sea-light: #6cc6ea;
   --sc-warn: #ff8a7a;
-  --sc-night: #0c0e11;
+  --sc-night: #000;
   --sc-night-2: #15181c;
   --sc-night-line: #252a30;
   --sc-night-ink: #e8eaed;
@@ -24,9 +24,9 @@
   font-family: var(--home-display), system-ui, -apple-system, sans-serif;
 }
 
-/* This layout brings its own closing and footer, and has no header: hide the site's rail,
-   clock and dark footer. */
-.home:has(.sc) :is(.home-rail, .home-clock, .home-footer) {
+/* This layout brings its own closing and has no header: hide the site's rail and clock. The
+   site footer stays, so every project ends on the same footer. */
+.home:has(.sc) :is(.home-rail, .home-clock) {
   display: none;
 }
 .home main:has(> .sc) {
@@ -365,7 +365,10 @@ html.motion .sc-meet {
   height: 100vh;
   height: 100svh;
   min-height: 640px;
-  overflow: hidden;
+  /* The phone may hang past the bottom edge; only clip sideways. */
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 2;
 }
 .sc-meet-title {
   position: absolute;
@@ -385,7 +388,6 @@ html.motion .sc-meet {
   left: 50%;
   top: 30svh;
   margin-left: calc(var(--w) / -2);
-  transition: transform 0.9s var(--sc-spring);
   z-index: 1;
 }
 .sc-meet-phone .sc-phone {
@@ -394,12 +396,10 @@ html.motion .sc-meet {
 .sc-meet-screen {
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.45s var(--sc-ease), transform 0.7s var(--sc-ease);
+  transition: opacity 0.6s var(--sc-ease);
 }
 .sc-meet-screen[data-active] {
   opacity: 1;
-  transform: none;
 }
 .sc-meet-list {
   position: absolute;
@@ -420,7 +420,7 @@ html.motion .sc-meet {
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--sc-faint);
-  transition: color 0.3s;
+  transition: color 0.6s var(--sc-ease);
 }
 .sc-meet-list button:hover,
 .sc-meet-list li[data-active] button {
@@ -433,31 +433,37 @@ html.motion .sc-meet {
 .sc-meet-detail {
   display: grid;
   grid-template-rows: 0fr;
+  padding: 0;
   opacity: 0;
-  transition: grid-template-rows 0.5s var(--sc-ease), opacity 0.4s;
+  transition:
+    grid-template-rows 0.7s var(--sc-ease),
+    padding 0.7s var(--sc-ease),
+    opacity 0.3s ease;
 }
 .sc-meet-detail > * {
   min-height: 0;
 }
 .sc-meet-detail p {
   margin: 0;
+  transform: translateY(-6px);
+  transition: margin 0.7s var(--sc-ease), transform 0.7s var(--sc-ease);
   overflow: hidden;
   font-size: 15px;
   line-height: 1.45;
   color: var(--sc-muted);
 }
-.sc-meet-detail .sc-meet-kicker {
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--sc-sea);
-}
 .sc-meet-list li[data-active] .sc-meet-detail {
-  grid-template-rows: auto;
+  grid-template-rows: 1fr;
   opacity: 1;
-  padding: 2px 0 12px;
+  padding: 2px 0 60px;
+  transition:
+    grid-template-rows 0.7s var(--sc-ease),
+    padding 0.7s var(--sc-ease),
+    opacity 0.5s ease 0.15s;
 }
-.sc-meet-list li[data-active] .sc-meet-detail p + p {
-  margin-top: 6px;
+.sc-meet-list li[data-active] .sc-meet-detail p {
+  margin-top: 4px;
+  transform: none;
 }
 .sc-meet-aside {
   position: absolute;
@@ -625,33 +631,9 @@ html.motion .sc-demo-pin {
   color: #fff;
   text-wrap: balance;
 }
-.sc-demo-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 22px;
-  border-radius: 14px;
-  background: rgb(108 198 234 / 0.1);
-}
-.sc-demo-icon svg {
-  width: 28px;
-  height: 28px;
-  fill: none;
-  stroke: var(--sc-sea-light);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.sc-demo-icon svg circle {
-  fill: var(--sc-sea-light);
-  stroke: none;
-}
 .home .sc .sc-demo-index {
   margin-bottom: 8px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
   color: var(--sc-night-muted);
 }
 .sc-demo-stage {
@@ -698,36 +680,6 @@ html.motion .sc-demo-pin {
 .sc-chips button:focus-visible {
   outline: 1.5px solid var(--sc-sea-light);
   outline-offset: 2px;
-}
-.sc-frame-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.06);
-  font-size: 12px;
-  color: var(--sc-night-ink);
-  white-space: nowrap;
-}
-.sc-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--sc-sea-light);
-  box-shadow: 0 0 0 0 rgb(108 198 234 / 0.6);
-}
-html.motion .sc-live-dot {
-  animation: sc-pulse 2s infinite;
-}
-@keyframes sc-pulse {
-  70% {
-    box-shadow: 0 0 0 8px rgb(108 198 234 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(108 198 234 / 0);
-  }
 }
 .home .sc .sc-frame-note {
   margin: 14px 0 0;
@@ -1096,7 +1048,6 @@ html.motion .sc-live-dot {
   display: none;
 }
 .sc-card {
-  --kind: var(--sc-sea-light);
   flex: 0 0 clamp(270px, 25vw, 370px);
   display: flex;
   flex-direction: column;
@@ -1107,41 +1058,20 @@ html.motion .sc-live-dot {
   border: 1px solid var(--sc-night-line);
   scroll-snap-align: start;
 }
-.sc-card[data-kind="problem"] {
-  --kind: #ff9f87;
-}
-.sc-card[data-kind="statement"] {
-  --kind: #ffd28a;
-}
-.sc-card[data-kind="stack"] {
-  --kind: #b9a9ff;
-}
 .sc-card-art {
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 10;
   border-radius: 14px;
-  background:
-    radial-gradient(70% 70% at 50% 40%, color-mix(in srgb, var(--kind) 14%, transparent), transparent 70%),
-    #111418;
+  background: #111418;
 }
 .sc-card-art svg {
   width: 64px;
   height: 64px;
-  fill: none;
-  stroke: var(--kind);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.home .sc .sc-card-kicker {
-  margin: 18px 6px 6px;
-  font-family: var(--home-display), system-ui, sans-serif;
-  font-size: 12px;
-  color: var(--kind);
+  color: var(--sc-sea-light);
 }
 .sc-card h3 {
-  margin: 0 6px 10px;
+  margin: 18px 6px 10px;
   font-size: 21px;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -1167,24 +1097,6 @@ html.motion .sc-live-dot {
   border-radius: 999px;
   font-size: 13px;
   color: var(--sc-night-ink);
-}
-.home .sc .sc-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: auto 6px 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--sc-night-line);
-  font-size: 13px;
-  color: var(--sc-night-muted);
-}
-.sc-card-foot svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
 }
 /* ---------- Closing ---------- */
 /* Team USA's last screen: one line at 54px, swept in, and a filled pill under it. */
@@ -1216,7 +1128,7 @@ html.motion .sc-closing-pin {
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
-.sc-closing-cta {
+.home .sc .sc-closing-cta {
   display: inline-flex;
   align-items: center;
   height: 50px;
@@ -1229,101 +1141,12 @@ html.motion .sc-closing-pin {
   text-decoration: none;
   transition: background 0.3s var(--sc-ease);
 }
-.sc-closing-cta:hover {
+.home .sc .sc-closing-cta:hover {
   background: #0b5a7a;
 }
 html.motion .sc-closing-cta {
   opacity: 0;
   will-change: opacity, transform;
-}
-
-/* ---------- Footer ---------- */
-/* Team USA's white footer: 60px padding, four 318px columns, 15px links, a small bottom row. */
-.sc-footer {
-  display: grid;
-  gap: 60px;
-  padding: 60px clamp(16px, 4.69vw, 60px);
-  background: #fff;
-  color: var(--sc-ink);
-}
-.sc-footer-primary {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.sc-footer-column {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.sc-footer-title,
-.sc-footer-name {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-.sc-footer ul {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sc-footer li {
-  line-height: 24px;
-}
-.sc-footer a {
-  font-size: 15px;
-  font-weight: 450;
-  line-height: 1.25;
-  color: var(--sc-ink);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.sc-footer a:hover {
-  color: var(--sc-sea);
-}
-/* Always in the last column, however many link columns come before it. */
-.sc-footer-logos {
-  grid-column: -2;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-.sc-footer-logos img {
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
-}
-.sc-footer-secondary {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-.sc-footer-sign {
-  display: grid;
-  gap: 10px;
-  max-width: 560px;
-}
-.sc-footer-name {
-  font-size: 22px;
-  letter-spacing: -0.02em;
-}
-.sc-footer-sign p {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.35;
-  color: var(--sc-muted);
-}
-.sc-footer-secondary ul {
-  flex-direction: row;
-  gap: 24px;
-}
-.sc-footer-secondary a {
-  font-weight: 500;
 }
 
 /* ---------- Narrow screens ---------- */
@@ -1367,18 +1190,6 @@ html.motion .sc-closing-cta {
   }
 }
 @media (max-width: 900px) {
-  .sc-footer-primary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 40px;
-  }
-  .sc-footer-logos {
-    grid-column: auto;
-    justify-content: flex-start;
-  }
-  .sc-footer-secondary {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 @media (max-width: 480px) {
   .home .sc .sc-hero-text {
@@ -1434,18 +1245,12 @@ html.motion .sc-closing-cta {
     font-size: 26px;
     margin-bottom: 10px;
   }
-  .sc-demo-icon {
-    display: none;
-  }
   .sc-demo-panel p {
     font-size: 14px;
   }
   .sc-frame {
     padding: 8px;
     border-radius: 18px;
-  }
-  .sc-frame-tag {
-    display: none;
   }
   .sc-chips button {
     padding: 6px 11px;

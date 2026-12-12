@@ -6,12 +6,11 @@ import { MeetSection } from "./MeetSection";
 import { DemoSection } from "./DemoSection";
 import { BuildSection } from "./BuildSection";
 import { Closing } from "./Closing";
-import { ShowcaseFooter } from "./ShowcaseFooter";
 
 /**
  * A project told as a product launch: hero, statements, "Meet …" with the app screens, a
- * scroll-driven demo, the build, a closing line and its own white footer. The site's rail, clock
- * and dark footer are hidden on this layout (see showcase.css).
+ * scroll-driven demo, the build and a closing line, then the site footer every project shares.
+ * The site's rail and clock are hidden on this layout (see showcase.css).
  * Inspired by the layout language of Google Cloud x Team USA.
  */
 export function Showcase({ showcase }: { showcase: ProjectShowcase }) {
@@ -23,7 +22,6 @@ export function Showcase({ showcase }: { showcase: ProjectShowcase }) {
       <DemoSection demo={showcase.demo} />
       <BuildSection build={showcase.build} />
       <Closing closing={showcase.closing} />
-      <ShowcaseFooter showcase={showcase} />
     </article>
   );
 }

@@ -73,6 +73,11 @@ export interface StoryChapter {
   stats?: { value: string; label: string }[];
   /** For "What others say": what someone said, and who they are. */
   quotes?: { text: string; from: string }[];
+  /**
+   * Photo behind the chapter's card on the home page; the statement shows over it, blurred, on
+   * hover. Falls back to the project's gallery, then its cover.
+   */
+  image?: ProjectImage;
 }
 
 export type ProjectStory = Record<StoryChapterKey, StoryChapter>;
@@ -129,8 +134,6 @@ export interface ShowcaseImage {
 /** One app screen in "Meet …": the phone shows `screen`, the side card shows `aside`. */
 export interface ShowcaseScreen {
   name: string;
-  /** Short line under the name when it is the active one. */
-  kicker: string;
   text: string;
   screen: ShowcaseImage;
   aside: ShowcaseImage & { caption: string };
@@ -151,8 +154,6 @@ export interface ShowcaseBuildCard {
   text?: string;
   /** For "stack": the tools, shown as chips. */
   items?: string[];
-  /** Small label at the foot of the card. */
-  footer: string;
 }
 
 export interface ShowcaseFilm {

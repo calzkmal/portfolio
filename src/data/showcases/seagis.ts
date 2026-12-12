@@ -49,7 +49,6 @@ export const seagisShowcase: ProjectShowcase = {
     screens: [
       {
         name: "My plots",
-        kicker: "The farm on one map",
         text: "Every plot around the island on one map. Plots whose readings turned abnormal rise to the top, ready for an ice-ice check.",
         screen: screen("my-plots", "Seagis map of plots around Tidung Island with a list of plots to confirm for ice-ice", 1377),
         aside: {
@@ -59,7 +58,6 @@ export const seagisShowcase: ProjectShowcase = {
       },
       {
         name: "Sensors at the farm",
-        kicker: "Five nodes per plot",
         text: "Sensor nodes measure water temperature and report their battery and signal strength along with it.",
         screen: screen("sensors-at-the-farm", "Seagis screen showing temperature per sensor, A to E, on a satellite map of the plot", 1391),
         aside: {
@@ -69,7 +67,6 @@ export const seagisShowcase: ProjectShowcase = {
       },
       {
         name: "Daily temperature",
-        kicker: "One day, hour by hour",
         text: "Pick a day to see the plot's average temperature, the day's high and low, and whether it is safe, with an hourly chart.",
         screen: screen("daily-temperature-data", "Seagis daily temperature screen with the day's average, high, low and an hourly chart", 1386),
         aside: {
@@ -79,7 +76,6 @@ export const seagisShowcase: ProjectShowcase = {
       },
       {
         name: "Confirm while away",
-        kicker: "No need to be on the island",
         text: "Confirm ice-ice plot by plot from your phone, with the readings behind each alert in front of you.",
         screen: screen("confirm-while-away", "Seagis screen for confirming ice-ice on a plot remotely", 1386),
         aside: {
@@ -89,7 +85,6 @@ export const seagisShowcase: ProjectShowcase = {
       },
       {
         name: "Past trends",
-        kicker: "Spot the pattern",
         text: "Earlier data sits next to the latest: ice-ice cases week by week, and which conditions were present most often.",
         screen: screen("past-trends", "Seagis trends screen comparing ice-ice cases week by week", 1385),
         aside: {
@@ -99,7 +94,6 @@ export const seagisShowcase: ProjectShowcase = {
       },
       {
         name: "Daily report",
-        kicker: "What went wrong, and how long",
         text: "Pick a day on the calendar to see which plots were affected and how many hours each reading stayed above its safe limit.",
         screen: screen("daily-data-reporting", "Seagis daily report of abnormal readings and ice-ice cases", 1383),
         aside: {
@@ -145,7 +139,7 @@ export const seagisShowcase: ProjectShowcase = {
         text: "The aligned hours become the daily view in the app: the average, the high and the low, and how long the water stayed above the safe limit.",
       },
     ],
-    note: "Sample data for illustration. The pipeline is real; these readings are not.",
+    note: "Sample data for illustration.",
     appScreen: screen("daily-temperature-data", "Seagis daily temperature screen built from the hourly data", 1386),
   },
 
@@ -156,37 +150,31 @@ export const seagisShowcase: ProjectShowcase = {
         kind: "problem",
         title: "Problem",
         text: "Ice-ice can hit a seaweed plot when the water runs warm, but farmers on Tidung Island had no temperature data they could watch. They could only read it in the seaweed itself.",
-        footer: "Field research",
       },
       {
         kind: "statement",
         title: "Statement",
         text: "How might farmers and researchers see the water temperature of each plot, hour by hour, and trust where every number came from?",
-        footer: "Problem statement",
       },
       {
         kind: "work",
         title: "Spec before code",
         text: "I used Spec-Driven Development to pin down the implementation scope and turn it into testable requirements before building anything.",
-        footer: "What I did · 01",
       },
       {
         kind: "work",
         title: "Data contracts",
         text: "I defined a contract for every source, IoT nodes and regional data alike, that says what it must provide before it enters the pipeline.",
-        footer: "What I did · 02",
       },
       {
         kind: "work",
         title: "Hourly quality checks",
         text: "Quality checks keep each reading traceable to the node it came from and aligned hour by hour with the regional data.",
-        footer: "What I did · 03",
       },
       {
         kind: "stack",
         title: "Tech stack",
         items: ["Swift", "Python", "PostgreSQL", "Supabase", "GitHub", "Spec-Driven Development"],
-        footer: "Data Orchestrator · Oct 2026 – Present",
       },
     ],
   },

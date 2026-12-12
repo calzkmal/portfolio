@@ -1,24 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Clock, CodeXml, FileText, Layers, Target, Waves, type LucideIcon } from "lucide-react";
 import type { ProjectShowcase, ShowcaseBuildKind } from "@/types";
 import { useStickyProgress } from "./useProgress";
 
-const icons: Record<ShowcaseBuildKind, React.ReactNode[]> = {
-  problem: [
-    <svg key="p" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4" /><path d="M4 38c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4" /><path d="M24 6v12" /><circle cx="24" cy="22" r="1.2" /></svg>,
-  ],
-  statement: [
-    <svg key="s" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" /><circle cx="24" cy="24" r="9" /><circle cx="24" cy="24" r="2" /></svg>,
-  ],
-  work: [
-    <svg key="w1" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h17l7 7v29H12z" /><path d="M18 22h12M18 28h12M18 34h7" /></svg>,
-    <svg key="w2" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12l-9 12 9 12M32 12l9 12-9 12" /><path d="M20 26l3 3 6-8" /></svg>,
-    <svg key="w3" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" /><path d="M24 13v11l7 5" /></svg>,
-  ],
-  stack: [
-    <svg key="t" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l18 9-18 9-18-9z" /><path d="M6 24l18 9 18-9" /><path d="M6 32l18 9 18-9" /></svg>,
-  ],
+const icons: Record<ShowcaseBuildKind, LucideIcon[]> = {
+  problem: [Waves],
+  statement: [Target],
+  work: [FileText, CodeXml, Clock],
+  stack: [Layers],
 };
 
 /**
@@ -68,13 +59,14 @@ export function BuildSection({ build }: { build: ProjectShowcase["build"] }) {
       <div className="sc-build-pin">
         <h2 className="sc-display sc-build-title">{build.title}</h2>
         <ol className="sc-build-row" ref={row}>
-          {build.cards.map((card, i) => {
+          {build.cards.map((card) => {
             const set = icons[card.kind];
-            const icon = card.kind === "work" ? set[workIndex++ % set.length] : set[0];
+            const Icon = card.kind === "work" ? set[workIndex++ % set.length] : set[0];
             return (
               <li key={card.title} className="sc-card" data-kind={card.kind}>
-                <div className="sc-card-art">{icon}</div>
-                <p className="sc-card-kicker">{String(i + 1).padStart(2, "0")}</p>
+                <div className="sc-card-art">
+                  <Icon aria-hidden="true" strokeWidth={1.5} />
+                </div>
                 <h3>{card.title}</h3>
                 {card.text && <p className="sc-card-text">{card.text}</p>}
                 {card.items && (
@@ -84,12 +76,6 @@ export function BuildSection({ build }: { build: ProjectShowcase["build"] }) {
                     ))}
                   </ul>
                 )}
-                <p className="sc-card-foot">
-                  <span>{card.footer}</span>
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M6 3.5l4.5 4.5L6 12.5" />
-                  </svg>
-                </p>
               </li>
             );
           })}

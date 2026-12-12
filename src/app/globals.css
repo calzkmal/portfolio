@@ -10,6 +10,8 @@
 
   body {
     @apply bg-paper text-ink antialiased;
+    /* One face everywhere: Plus Jakarta Sans, set on <body> in app/layout.tsx. */
+    font-family: var(--home-display), system-ui, sans-serif;
   }
 
   h1,

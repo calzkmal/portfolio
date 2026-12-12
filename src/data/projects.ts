@@ -40,12 +40,14 @@ export const allProjects: Project[] = [
     story: {
       created: {
         statement: "I built the data pipeline that tells an iOS app what the sea is doing.",
+        image: { src: "/images/projects/apple/seagis/field/field-diver.webp", alt: "A diver in clear shallow water beside a wooden pier on Tidung Island" },
         body: [
           "Seagis is an iOS app about the sea, and it is only as good as the data behind it. As the team's Data Orchestrator, I built the environmental pipeline that brings IoT temperature readings and regional data together into one source the app can trust.",
         ],
       },
       thinking: {
         statement: "I write down what done looks like before I write any code.",
+        image: { src: "/images/projects/apple/seagis/field/field-seaweed.webp", alt: "A handful of seaweed held above the farming waters" },
         body: [
           "I used Spec-Driven Development (SDD) to pin down the implementation scope and turn it into testable requirements before building.",
           "Every source is held to a data contract that says what it must provide, and quality checks keep the readings traceable and aligned hour by hour.",
