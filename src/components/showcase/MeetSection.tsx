@@ -7,12 +7,10 @@ import type { ProjectShowcase } from "@/types";
 import { Phone } from "./Phone";
 import { scrollToProgress, useStickyProgress } from "./useProgress";
 
-/** Tilt of the phone for each screen, so the switch reads as a new card being dealt. */
-const tilts = [-4, 3, -2.5, 4, -3.5, 2.5];
-
 /**
- * "Meet …": the big title pinned at the top, the phone tilted over it, the list of screens on
- * the left and a field photo with its caption on the right. Scrolling deals the next screen.
+ * "Meet …": the big title pinned at the top, the phone standing over it, the list of screens on
+ * the left and a field photo with its caption on the right. Scrolling dissolves the phone into the
+ * next screen, which holds up however fast the page is scrolled.
  */
 export function MeetSection({ meet }: { meet: ProjectShowcase["meet"] }) {
   const lenis = useLenis();
@@ -39,7 +37,7 @@ export function MeetSection({ meet }: { meet: ProjectShowcase["meet"] }) {
           <span>{first}</span> <span>{rest.join(" ")}</span>
         </h2>
 
-        <div className="sc-meet-phone" style={{ transform: `rotate(${tilts[active % tilts.length]}deg)` }}>
+        <div className="sc-meet-phone">
           <Phone>
             {screens.map((s, i) => (
               <Image
@@ -68,7 +66,6 @@ export function MeetSection({ meet }: { meet: ProjectShowcase["meet"] }) {
                 {s.name}
               </button>
               <div className="sc-meet-detail" aria-hidden={i !== active}>
-                <p className="sc-meet-kicker">{s.kicker}</p>
                 <p>{s.text}</p>
               </div>
             </li>

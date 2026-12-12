@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/types";
 import { storyChapters, isEmptyChapter } from "@/data/story";
@@ -7,7 +8,8 @@ import { StoryScroller } from "./StoryScroller";
 /**
  * One project on the home page, told as a story: the title on top, then a row of cards
  * that slides past as you scroll. The cover opens it, one card per written chapter
- * follows (its first-person statement, plus its headline number), and the case study closes it.
+ * follows (a photo that blurs on hover to show its first-person statement and headline number),
+ * and the case study closes it.
  * Chapters still marked [EMPTY] are left out here.
  */
 export function ProjectStory({ project: p }: { project: Project }) {
@@ -50,11 +52,15 @@ export function ProjectStory({ project: p }: { project: Project }) {
         </p>
       </li>
 
-      {chapters.map(({ key, label, chapter }) => {
+      {chapters.map(({ key, label, chapter }, i) => {
         const stat = chapter.stats?.[0];
+        const photo = chapter.image ?? p.gallery[i] ?? (p.thumbnail ? { src: p.thumbnail, alt: p.thumbnailAlt } : undefined);
         return (
           <li key={key} className="story-card">
-            <div className="story-panel story-panel-text" style={{ background: tint }}>
+            <div className="story-panel story-panel-text" data-photo={photo ? "" : undefined} style={{ background: tint }}>
+              {photo && (
+                <Image className="story-photo" src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 80vw, 40vw" />
+              )}
               <p className="story-line">{chapter.statement}</p>
               {stat && (
                 <p className="story-stat">

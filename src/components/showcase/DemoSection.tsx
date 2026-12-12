@@ -17,17 +17,6 @@ const spots = [
   { left: "22%", top: "76%", w: "10vw", speed: 1 },
 ];
 
-const stepIcons = [
-  // Raw: scattered points
-  <svg key="raw" viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="20" r="2.5" /><circle cx="14" cy="11" r="2.5" /><circle cx="20" cy="22" r="2.5" /><circle cx="26" cy="9" r="2.5" /></svg>,
-  // Contract: document with a check
-  <svg key="contract" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8z" /><path d="M12 18l3 3 6-7" /></svg>,
-  // Hourly: line through points
-  <svg key="hourly" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24l7-8 6 4 11-12" /><circle cx="11" cy="16" r="2" /><circle cx="17" cy="20" r="2" /></svg>,
-  // App: phone
-  <svg key="app" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3.5" /><path d="M14 7h4" /></svg>,
-];
-
 /** Big title with photos drifting around it; the page darkens into the demo as it ends. */
 function DemoIntro({ demo }: { demo: ProjectShowcase["demo"] }) {
   const photos = useRef<(HTMLElement | null)[]>([]);
@@ -105,7 +94,6 @@ function DemoStage({ demo }: { demo: ProjectShowcase["demo"] }) {
           </div>
           {steps.map((s, i) => (
             <div key={s.title} className="sc-demo-panel" data-active={step === i || undefined} aria-hidden={step !== i}>
-              <span className="sc-demo-icon">{stepIcons[i % stepIcons.length]}</span>
               <p className="sc-demo-index">
                 Step {i + 1} of {steps.length}
               </p>
@@ -131,10 +119,6 @@ function DemoStage({ demo }: { demo: ProjectShowcase["demo"] }) {
                   </button>
                 ))}
               </div>
-              <p className="sc-frame-tag">
-                <span className="sc-live-dot" aria-hidden="true" />
-                Plot 4 · 5 sensors
-              </p>
             </div>
             {demo.visual === "seagis-pipeline" && <PipelineVisual step={step} appScreen={demo.appScreen} />}
             <HourScrubber />

@@ -3,6 +3,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { profile } from "@/data/profile";
+import { bodyFont, displayFont } from "@/components/home/fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -59,7 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: debugMotionScript + motionScript }} />
       </head>
-      <body className="flex min-h-screen flex-col">
+      {/* Font variables go on <body>, not <html>: the inline script above adds `motion` to <html>'s
+          classes, and React would wipe it whenever it re-renders a className there. */}
+      <body className={`flex min-h-screen flex-col ${displayFont.variable} ${bodyFont.variable}`}>
         <a
           href="#main"
           className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-sm text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
