@@ -102,11 +102,11 @@
 \section{Projects}
 
 \project{Seagis - Environmental Data Backend for Seaweed Farms}{Data Orchestrator}{Oct 2026 -- Nov 2026}
-        {Python, SQL, PostgreSQL, Supabase Edge Functions, Copernicus Marine, Open-Meteo}
+        {Python (xarray, NumPy, psycopg), SQL, PostgreSQL, Supabase (Edge Functions, pg\_cron), TypeScript, JSON Schema, GitHub Actions, Copernicus Marine, Open-Meteo}
 \begin{itemize}
-  \item Designed a 28-table PostgreSQL schema across 6 schemas with lineage from raw payload to quality snapshot.
-  \item Built a temperature API for IoT sensors with packet receipts, so resent packets never create duplicate readings.
-  \item Built Copernicus Marine and Open-Meteo adapters and an hourly alignment pipeline with quality flags.
+  \item Built ETL pipelines that extract ocean and weather data from Copernicus Marine and Open-Meteo into PostgreSQL.
+  \item Built an ingestion API for IoT temperature sensors that validates each packet and skips resent ones to avoid duplicates.
+  \item Transformed raw data into hourly aligned snapshots with quality flags and exported CSVs for model experiments.
 \end{itemize}
 \entrygap
 
@@ -152,9 +152,9 @@
 % ---------- Additional ----------
 \section{Skills \& Awards}
 
-\textbf{AI / ML:} LLM fine-tuning (LoRA, PEFT), AI agents, computer vision, transfer learning, Hugging Face, TensorFlow, Keras\par
+\textbf{AI / ML:} LLM fine-tuning (LoRA, PEFT), AI agents, NLP, computer vision, transfer learning, Unsloth, Ollama, LangChain\par
 \textbf{Data Engineering:} ETL pipelines, data modeling, data contracts, data quality checks, lineage, API ingestion\par
-\textbf{Tools:} Python, SQL, PostgreSQL, Supabase, Git, n8n, Tableau\par
+\textbf{Tools:} Python, SQL, PostgreSQL, Supabase, Git, n8n, Tableau, Hugging Face, TensorFlow, Keras, Librosa, Claude Code\par
 \textbf{Languages:} Indonesian (native), English (professional proficiency)\par
 \textbf{Awards:} 1st Place, TSDN 2024 (Data Academy); 3rd Place, Very Disco Local Game Jam (Apple Developer Academy)
 
