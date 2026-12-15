@@ -21,7 +21,7 @@ export const profile: Profile = {
   socials: [
     { label: "GitHub", href: "https://github.com/calzkmal", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/calzkmal", icon: "linkedin" },
-    { label: "Email", href: "mailto:calzkmal@gmail.com", icon: "mail" },
+    { label: "Email", href: "mailto:contact@calzy.in", icon: "mail" },
   ],
   stats: [
     { value: "20+", label: "AI agents in production workflows" },

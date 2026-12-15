@@ -4,11 +4,10 @@ import { useCallback, useRef, type ReactNode } from "react";
 import { clampProgress, useScrollMotion } from "./motion";
 
 /**
- * One project told as a horizontal story. On wide screens the project pins to the
- * viewport and the vertical Lenis scroll slides its chapter cards sideways, the way
- * lenis.dev's showcase does; each card brightens as it reaches the reading area.
- * On phones and with reduced motion nothing pins:
- * the cards sit in a row the reader swipes through.
+ * One project told as a horizontal story. The project pins to the viewport and the
+ * vertical Lenis scroll slides its chapter cards sideways, the way lenis.dev's showcase
+ * does; each card brightens as it reaches the reading area. Phones get the same.
+ * With reduced motion nothing pins: the cards sit in a row the reader swipes through.
  */
 export function StoryScroller({
   head,
@@ -27,9 +26,6 @@ export function StoryScroller({
     const track = trackRef.current;
     if (!root || !viewport || !track) return;
     const cards = Array.from(track.children) as HTMLElement[];
-    const wide = window.matchMedia("(min-width: 721px)");
-
-    let active = false;
     let top = 0;
     let distance = 0;
     let width = 1;
@@ -46,8 +42,6 @@ export function StoryScroller({
 
     return {
       measure() {
-        active = wide.matches;
-        if (!active) return reset();
         root.dataset.pinned = "";
         track.style.transform = "none";
         width = viewport.clientWidth;
@@ -58,7 +52,6 @@ export function StoryScroller({
         previousX = NaN;
       },
       paint(scroll) {
-        if (!active) return;
         const progress = distance ? clampProgress((scroll - top) / distance) : 1;
         const x = -progress * distance;
         if (x === previousX) return;
