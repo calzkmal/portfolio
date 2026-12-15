@@ -4,15 +4,24 @@ import Image from "next/image";
 import { useState } from "react";
 import { useLenis } from "lenis/react";
 import type { ProjectShowcase } from "@/types";
+import { Browser } from "./Browser";
 import { Phone } from "./Phone";
 import { scrollToProgress, useStickyProgress } from "./useProgress";
 
 /**
- * "Meet …": the big title pinned at the top, the phone standing over it, the list of screens on
- * the left and a field photo with its caption on the right. Scrolling dissolves the phone into the
+ * "Meet …": the big title pinned at the top, the device standing over it, the list of screens on
+ * the left and a field photo with its caption on the right. Scrolling dissolves the screen into the
  * next screen, which holds up however fast the page is scrolled.
  */
-export function MeetSection({ meet }: { meet: ProjectShowcase["meet"] }) {
+export function MeetSection({
+  meet,
+  device = "phone",
+  url,
+}: {
+  meet: ProjectShowcase["meet"];
+  device?: ProjectShowcase["device"];
+  url?: string;
+}) {
   const lenis = useLenis();
   const { screens } = meet;
   const [active, setActive] = useState(0);
@@ -23,6 +32,21 @@ export function MeetSection({ meet }: { meet: ProjectShowcase["meet"] }) {
 
   const [first, ...rest] = meet.title.split(" ");
   const current = screens[active];
+
+  const screensIn = (sizes: string) =>
+    screens.map((s, i) => (
+      <Image
+        key={s.screen.src}
+        src={s.screen.src}
+        alt={i === active ? s.screen.alt : ""}
+        aria-hidden={i === active ? undefined : true}
+        fill
+        sizes={sizes}
+        className="sc-meet-screen"
+        data-active={i === active || undefined}
+        loading="eager"
+      />
+    ));
 
   return (
     <section
@@ -37,22 +61,8 @@ export function MeetSection({ meet }: { meet: ProjectShowcase["meet"] }) {
           <span>{first}</span> <span>{rest.join(" ")}</span>
         </h2>
 
-        <div className="sc-meet-phone">
-          <Phone>
-            {screens.map((s, i) => (
-              <Image
-                key={s.screen.src}
-                src={s.screen.src}
-                alt={i === active ? s.screen.alt : ""}
-                aria-hidden={i === active ? undefined : true}
-                fill
-                sizes="300px"
-                className="sc-meet-screen"
-                data-active={i === active || undefined}
-                loading="eager"
-              />
-            ))}
-          </Phone>
+        <div className="sc-meet-device" data-device={device}>
+          {device === "browser" ? <Browser url={url}>{screensIn("1200px")}</Browser> : <Phone>{screensIn("300px")}</Phone>}
         </div>
 
         <ol className="sc-meet-list" aria-label="Screens">

@@ -131,7 +131,7 @@ export interface ShowcaseImage {
   position?: string;
 }
 
-/** One app screen in "Meet …": the phone shows `screen`, the side card shows `aside`. */
+/** One app screen in "Meet …": the device frame shows `screen`, the side card shows `aside`. */
 export interface ShowcaseScreen {
   name: string;
   text: string;
@@ -165,6 +165,13 @@ export interface ShowcaseFilm {
 }
 
 export interface ProjectShowcase {
+  /**
+   * What the product runs on, so its screens get the right frame: "phone" (an iPhone, the default)
+   * or "browser" (a desktop browser window, for web apps).
+   */
+  device?: "phone" | "browser";
+  /** Address shown in the browser frame's bar, e.g. "seamon.seagis.app". Only for "browser". */
+  url?: string;
   hero: {
     /** The big title, e.g. "Seagis". */
     headline: string;
@@ -187,7 +194,7 @@ export interface ProjectShowcase {
     /** Photos that float around the intro title. */
     scatter: ShowcaseImage[];
     /** Which interactive visual renders the demo frame. */
-    visual: "seagis-pipeline";
+    visual: "seagis-pipeline" | "seamon-trend";
     steps: ShowcaseDemoStep[];
     /** Disclaimer under the frame. */
     note: string;

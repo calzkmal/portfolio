@@ -30,7 +30,12 @@ export function Closing({ closing }: { closing: ProjectShowcase["closing"] }) {
         <p className="sc-statement sc-closing-line" ref={line} style={{ "--n": sweepCount(closing.statement) } as React.CSSProperties}>
           <SweepText text={closing.statement} />
         </p>
-        <a className="sc-closing-cta" href={closing.cta.href} ref={cta}>
+        <a
+          className="sc-closing-cta"
+          href={closing.cta.href}
+          ref={cta}
+          {...(closing.cta.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
           {closing.cta.label}
         </a>
       </div>

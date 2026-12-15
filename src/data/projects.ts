@@ -1,6 +1,7 @@
 import type { Project } from "@/types";
 import { empty } from "./story";
 import { seagisShowcase } from "./showcases/seagis";
+import { seamonShowcase } from "./showcases/seamon";
 
 /**
  * Portfolio projects, based on the "Projects" section of the CV.
@@ -623,9 +624,11 @@ export const allProjects: Project[] = [
     duration: "Nov 2026",
     github: "https://github.com/De-Voeux/nasa-cctw-web",
     demo: "https://seamon.seagis.app",
+    showcase: seamonShowcase,
     story: {
       created: {
         statement: "I turned 22 years of satellite data into answers a seaweed farmer can read.",
+        image: { src: "/images/projects/nasa/seamon/hackathonday.webp", alt: "The SEAmon team building on their laptops around a café table at night" },
         body: [
           "Seaweed farmers and researchers in Southeast Asia have no simple way to see how the sea around their farms has changed. The data exists, but in different formats, resolutions and time ranges.",
           "SEAmon is a web atlas: pick a variable and a farming region, see its time series from 2003 to 2024, and get the trend, its rate of change and what it means for the seaweed grown there. I built the data side: the extractor, the trend analysis and the Trend Detective flow.",
@@ -633,6 +636,7 @@ export const allProjects: Project[] = [
       },
       thinking: {
         statement: "I'd rather say what the data can't show than pretend it can.",
+        image: { src: "/images/projects/nasa/seamon/day1.webp", alt: "The team around a meeting table with laptops on the first hackathon day" },
         body: [
           "Values describe the open sea around a region, not a single farm, and the panel says plainly that the data cannot detect disease or pathogens.",
           "Missing months stay missing instead of being filled with zeros, the extractor plans size and cost before any download, and every trend is tested with Mann-Kendall and Sen's slope with a 95% confidence interval.",
@@ -640,6 +644,7 @@ export const allProjects: Project[] = [
       },
       impact: {
         statement: "The data shows the sea warming and its pH falling around Southeast Asia's seaweed farms.",
+        image: { src: "/images/projects/nasa/seamon/ocean.webp", alt: "Open sea spraying past a boat, with an island on the horizon" },
         body: [
           "Sea temperature and air temperature rise clearly in almost every region, and pH falls clearly in all of them. A daily job keeps the data topped up and fills missed days.",
         ],
@@ -652,12 +657,14 @@ export const allProjects: Project[] = [
       voices: empty,
       together: {
         statement: "I built the data side so the rest of the team could build on it.",
+        image: { src: "/images/projects/nasa/seamon/team.webp", alt: "The SEAmon team posing in front of a screen showing a satellite map" },
         body: [
           "I owned the pipeline from NASA and Copernicus into Supabase and the analysis on top, and added the trend and safe-range tools to the team's Ask SEAmon assistant.",
         ],
       },
       achievements: {
         statement: "I took on NASA's challenge to become an Earth System Trend Detective.",
+        image: { src: "/images/projects/nasa/seamon/certif.webp", alt: "NASA Space Apps Challenge 2026 certificate, Galactic Problem Solver" },
         body: [
           "SEAmon was built for NASA Space Apps 2026, answering the challenge \"Be An Earth System Trend Detective!\".",
         ],
