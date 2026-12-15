@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import type { ProjectShowcase } from "@/types";
 import { HourScrubber, PipelineVisual } from "./seagis/PipelineVisual";
+import { TrendVisual, YearScrubber } from "./seamon/TrendVisual";
 import { scrollToProgress, useStickyProgress } from "./useProgress";
 
 /** Where each floating photo sits around the title, and how fast it drifts against the scroll. */
@@ -64,7 +65,7 @@ function DemoIntro({ demo }: { demo: ProjectShowcase["demo"] }) {
  * The demo: copy on the left, a product frame on the right. Scrolling walks the steps; the chips
  * at the top of the frame jump straight to one.
  */
-function DemoStage({ demo }: { demo: ProjectShowcase["demo"] }) {
+function DemoStage({ demo, url }: { demo: ProjectShowcase["demo"]; url?: string }) {
   const lenis = useLenis();
   const { steps } = demo;
   const slots = steps.length + 1;
@@ -120,8 +121,18 @@ function DemoStage({ demo }: { demo: ProjectShowcase["demo"] }) {
                 ))}
               </div>
             </div>
-            {demo.visual === "seagis-pipeline" && <PipelineVisual step={step} appScreen={demo.appScreen} />}
-            <HourScrubber />
+            {demo.visual === "seagis-pipeline" && (
+              <>
+                <PipelineVisual step={step} appScreen={demo.appScreen} />
+                <HourScrubber />
+              </>
+            )}
+            {demo.visual === "seamon-trend" && (
+              <>
+                <TrendVisual step={step} appScreen={demo.appScreen} url={url} />
+                <YearScrubber />
+              </>
+            )}
           </div>
           <p className="sc-frame-note">{demo.note}</p>
         </div>
@@ -130,11 +141,11 @@ function DemoStage({ demo }: { demo: ProjectShowcase["demo"] }) {
   );
 }
 
-export function DemoSection({ demo }: { demo: ProjectShowcase["demo"] }) {
+export function DemoSection({ demo, url }: { demo: ProjectShowcase["demo"]; url?: string }) {
   return (
     <>
       <DemoIntro demo={demo} />
-      <DemoStage demo={demo} />
+      <DemoStage demo={demo} url={url} />
     </>
   );
 }

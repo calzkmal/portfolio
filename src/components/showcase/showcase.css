@@ -382,7 +382,7 @@ html.motion .sc-meet {
 .sc-meet-title span {
   display: block;
 }
-.sc-meet-phone {
+.sc-meet-device {
   --w: clamp(210px, min(21vw, 34svh), 310px);
   position: absolute;
   left: 50%;
@@ -390,7 +390,12 @@ html.motion .sc-meet {
   margin-left: calc(var(--w) / -2);
   z-index: 1;
 }
-.sc-meet-phone .sc-phone {
+/* A web app: a landscape browser window, sized to sit between the list and the photo. */
+.sc-meet-device[data-device="browser"] {
+  --w: clamp(300px, min(43vw, 88svh), 640px);
+  top: 34svh;
+}
+.sc-meet-device :is(.sc-phone, .sc-browser) {
   filter: drop-shadow(0 30px 40px rgb(15 40 60 / 0.22));
 }
 .sc-meet-screen {
@@ -507,11 +512,12 @@ html.motion .sc-meet {
 }
 
 /* ---------- Phone ---------- */
+/* Width comes from --w on the phone or any parent (300px if none); --pw pins it for the parts. */
 .sc-phone {
-  --w: 300px;
+  --pw: var(--w, 300px);
   position: relative;
-  width: var(--w);
-  height: calc(var(--w) * 2.07);
+  width: var(--pw);
+  height: calc(var(--pw) * 2.07);
 }
 .sc-phone-screen {
   position: absolute;
@@ -520,7 +526,7 @@ html.motion .sc-meet {
   width: 93.4%;
   height: 97.5%;
   overflow: hidden;
-  border-radius: calc(var(--w) * 0.13);
+  border-radius: calc(var(--pw) * 0.13);
   background: #111;
 }
 .sc-phone-frame {
@@ -528,6 +534,55 @@ html.motion .sc-meet {
   inset: 0;
   pointer-events: none;
   background: url(/images/projects/apple/seagis/app/iphone-frame.webp) center / 100% 100% no-repeat;
+}
+
+/* ---------- Browser ---------- */
+/* Width comes from --w on the window or any parent (640px if none). */
+.sc-browser {
+  --bw: var(--w, 640px);
+  width: var(--bw);
+  border-radius: calc(var(--bw) * 0.018);
+  overflow: hidden;
+  background: #1b1e22;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.sc-browser-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--bw) * 0.045 + 10px);
+  padding: 0 12px;
+  background: #24282d;
+}
+.sc-browser-dots {
+  position: absolute;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+.sc-browser-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3b4047;
+}
+.sc-browser-url {
+  max-width: 60%;
+  padding: 3px 14px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 11px;
+  color: #9aa0a6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-browser-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0c0f14;
 }
 
 /* ---------- Demo intro ---------- */
@@ -966,6 +1021,93 @@ html.motion .sc-demo-pin {
 .pv[data-app] .pv-app {
   transform: none;
 }
+/* SEAmon's trend visual reuses the frame above; these are its own marks. */
+.tv-grid {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.tv-grid[data-on] {
+  opacity: 1;
+}
+.tv-months circle {
+  fill: var(--sc-sea-light);
+  opacity: 0.7;
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+    opacity 0.4s;
+}
+.tv[data-yearly] .tv-months circle {
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+    opacity 0.35s 0.75s;
+}
+.tv[data-yearly] .tv-line {
+  stroke-dashoffset: 0;
+  transition-delay: 0.45s;
+}
+.tv-points circle {
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tv[data-yearly] .tv-points circle {
+  opacity: 1;
+}
+.tv:not([data-yearly]) .tv-points circle {
+  transition-delay: 0s !important;
+}
+.tv-trend {
+  stroke: var(--sc-warn);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 7;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.tv-fan {
+  fill: var(--sc-warn);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.tv[data-trend] .tv-trend {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+.tv[data-trend] .tv-fan {
+  opacity: 0.12;
+  transition-delay: 0.4s;
+}
+.tv-key-trend::before {
+  width: 16px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px dashed var(--sc-warn);
+  background: none;
+}
+.tv-key-fan::before {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  background: rgb(255 138 122 / 0.25);
+}
+/* A browser window instead of a phone: sized off the chart's width so it always fits inside it,
+   and it rises without the tilt. Its numbers stack on the left to make room. */
+.tv .pv-chart {
+  container-type: inline-size;
+}
+.tv-app {
+  right: 3%;
+  top: 7%;
+  transform: translate3d(0, 130%, 0);
+}
+.tv-app .sc-browser {
+  --w: 62cqw;
+  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.5));
+}
+.tv[data-app] .pv-metrics {
+  flex-direction: column;
+  align-items: flex-start;
+}
 .pv-scrub {
   position: relative;
   height: 46px;
@@ -1203,9 +1345,13 @@ html.motion .sc-closing-cta {
     top: 4svh;
     font-size: clamp(56px, 19vw, 120px);
   }
-  .sc-meet-phone {
+  .sc-meet-device {
     --w: min(48vw, 27svh, 230px);
     top: 24svh;
+  }
+  .sc-meet-device[data-device="browser"] {
+    --w: calc(100vw - 24px);
+    top: 26svh;
   }
   .sc-meet-aside,
   .sc-meet-count {
@@ -1290,6 +1436,9 @@ html.motion .sc-closing-cta {
   }
   .pv-app .sc-phone {
     --w: 120px;
+  }
+  .tv[data-app] .pv-metrics {
+    display: none;
   }
 
   .sc-card {

@@ -18,8 +18,8 @@ export function Showcase({ showcase }: { showcase: ProjectShowcase }) {
     <article className="sc">
       <ShowcaseHero hero={showcase.hero} />
       <Statements statements={showcase.statements} />
-      <MeetSection meet={showcase.meet} />
-      <DemoSection demo={showcase.demo} />
+      <MeetSection meet={showcase.meet} device={showcase.device} url={showcase.url} />
+      <DemoSection demo={showcase.demo} url={showcase.url} />
       <BuildSection build={showcase.build} />
       <Closing closing={showcase.closing} />
     </article>
