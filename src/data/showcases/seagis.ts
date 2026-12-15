@@ -181,7 +181,7 @@ export const seagisShowcase: ProjectShowcase = {
 
   closing: {
     statement: "If it can read the water off Tidung Island hour by hour, it can work for farms almost anywhere.",
-    cta: { label: "Get in touch", href: "mailto:calzkmal@gmail.com" },
+    cta: { label: "Get in touch", href: "mailto:contact@calzy.in" },
   },
   footnote:
     "Developed focusing on a case study in Kepulauan Seribu, Indonesia.",

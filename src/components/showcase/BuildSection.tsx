@@ -14,7 +14,8 @@ const icons: Record<ShowcaseBuildKind, LucideIcon[]> = {
 
 /**
  * "The build": big title, then a row of cards (problem, statement, what I did, tech stack) that
- * slides sideways while the section is pinned. On narrow screens the row scrolls by touch instead.
+ * slides sideways while the section is pinned, on every screen size. With reduced motion the row
+ * scrolls by touch instead.
  */
 export function BuildSection({ build }: { build: ProjectShowcase["build"] }) {
   const row = useRef<HTMLOListElement>(null);
@@ -27,7 +28,7 @@ export function BuildSection({ build }: { build: ProjectShowcase["build"] }) {
     const measure = () => {
       const el = row.current;
       if (!el) return;
-      const pinned = window.matchMedia("(min-width: 821px)").matches && document.documentElement.classList.contains("motion");
+      const pinned = document.documentElement.classList.contains("motion");
       setDistance(pinned ? Math.max(0, el.scrollWidth - el.clientWidth) : 0);
     };
     measure();

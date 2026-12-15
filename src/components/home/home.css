@@ -961,23 +961,27 @@ html.lenis {
     --card-w: max(220px, min(clamp(260px, 32vw, 540px), (100vh - 420px) * 4 / 3));
   }
   .story[data-pinned] .story-pin {
-    position: sticky;
-    top: 0;
-    height: 100vh;
     padding-block: 88px 40px;
-    overflow: hidden;
   }
-  .story[data-pinned] .story-viewport {
-    overflow: clip;
-    scroll-snap-type: none;
-  }
-  .story[data-pinned] .story-track {
-    will-change: transform;
-  }
-  .story[data-pinned] .story-card {
-    opacity: calc(0.2 + 0.8 * var(--card-in, 1));
-    transform: translate3d(0, calc((1 - var(--card-in, 1)) * 28px), 0);
-  }
+}
+/* Pinned (set by the script whenever motion is on, phones included). */
+.story[data-pinned] .story-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.story[data-pinned] .story-viewport {
+  overflow: clip;
+  scroll-snap-type: none;
+}
+.story[data-pinned] .story-track {
+  will-change: transform;
+}
+.story[data-pinned] .story-card {
+  opacity: calc(0.2 + 0.8 * var(--card-in, 1));
+  transform: translate3d(0, calc((1 - var(--card-in, 1)) * 28px), 0);
 }
 @media (min-width: 1081px) {
   .home .story {
@@ -996,5 +1000,8 @@ html.lenis {
   }
   .story-pin {
     padding-block: 32px 0;
+  }
+  .story[data-pinned] .story-pin {
+    padding-block: 72px 24px;
   }
 }
