@@ -4,17 +4,15 @@ import "@/components/home/home.css";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { Rail } from "@/components/home/Rail";
 import { Clock } from "@/components/home/Clock";
-import { BriefEntry, SectionHead } from "@/components/home/Entry";
+import { SectionHead } from "@/components/home/Entry";
 import { Parallax } from "@/components/home/Parallax";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
-import { ProjectStory } from "@/components/home/ProjectStory";
+import { ProjectDeck } from "@/components/home/ProjectDeck";
 import { Statement } from "@/components/home/Statement";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { ReturnPoint } from "@/components/home/ReturnPoint";
 import { bodyFont, displayFont } from "@/components/home/fonts";
 import { profile } from "@/data/profile";
-import { getProject } from "@/data/projects";
-import { projectGroups } from "@/data/projectGroups";
 import { achievements } from "@/data/achievements";
 import { siteConfig } from "@/data/site";
 import { displayName, focusAreas } from "@/data/home";
@@ -114,26 +112,8 @@ export default function HomePage() {
 
           <Statement text={profile.tagline} />
 
-          {/* Projects, grouped by where they were made (data/projectGroups.ts); each one told as a story */}
-          <section id="projects" className="home-groups">
-            {projectGroups.map((group) => (
-              <div key={group.id} className="home-group">
-                <div className="home-col">
-                  <SectionHead title={group.organization} subtitle={group.subtitle} />
-                </div>
-                {group.items.map((item) => {
-                  const p = item.slug ? getProject(item.slug) : undefined;
-                  if (!p)
-                    return (
-                      <div key={item.title} className="home-col">
-                        <BriefEntry {...item} />
-                      </div>
-                    );
-                  return <ProjectStory key={p.slug} project={p} />;
-                })}
-              </div>
-            ))}
-          </section>
+          {/* Projects: one deck, one card per project (data/projectGroups.ts sets the order) */}
+          <ProjectDeck />
 
           {/* Recognition */}
           <section id="recognition" className="pt-12">
